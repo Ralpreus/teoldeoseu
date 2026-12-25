@@ -876,7 +876,7 @@ body:has(.atlas),body:has(.arenaControls){overflow:hidden}
 
 /* 2. 괴물짜장 몸집 확대 및 오덕건 변신 배치 · 의도/이름 잘림 방지 */
 .field .enemy .avatar:has(.pic-giant) {
- height: calc(var(--unit) * 1.38);
+ height: calc(var(--unit) * 1.72);
 }
 
 .field .enemy .avatar:has(.pic-robot) {
@@ -891,8 +891,13 @@ body:has(.atlas),body:has(.arenaControls){overflow:hidden}
  --unit: clamp(138px, min(36svh, 26vw, calc(100svh - 390px)), 320px);
 }
 
-.field.scene.count1:has(.pic-king, .pic-giant, .pic-robot) {
+.field.scene.count1:has(.pic-king, .pic-robot) {
  --unit: clamp(120px, min(34svh, 26vw, calc((100svh - 395px) / 1.38)), 310px);
+}
+
+.field.scene.count1:has(.pic-giant) {
+ --unit: clamp(120px, min(34svh, 26vw, calc((100svh - 408px) / 1.72)), 255px);
+ padding-top: 14px;
 }
 
 .field .foes .plan {
@@ -923,15 +928,19 @@ body:has(.atlas),body:has(.arenaControls){overflow:hidden}
   --unit: clamp(124px, min(35svh, 25vw, calc(100svh - 375px)), 250px);
   padding-top: 20px;
  }
- .field.scene.count1:has(.pic-king, .pic-giant, .pic-robot) {
+ .field.scene.count1:has(.pic-king, .pic-robot) {
   --unit: clamp(115px, min(33svh, 25vw, calc((100svh - 385px) / 1.38)), 235px);
   padding-top: 20px;
+ }
+ .field.scene.count1:has(.pic-giant) {
+  --unit: clamp(112px, min(32svh, 25vw, calc((100svh - 396px) / 1.72)), 215px);
+  padding-top: 12px;
  }
 }
 
 @media (max-width: 760px) {
  .field.scene.count1:has(.pic-giant) {
-  --unit: min(27svh, 30vw);
+  --unit: min(26svh, 29vw);
  }
 }
 
@@ -1031,10 +1040,80 @@ body:has(.atlas),body:has(.arenaControls){overflow:hidden}
  font-size: 16px;
 }
 
+/* 카드 제목 정중앙 정렬 (가지 코스트 배지 여백 대칭 확보) */
+.card .title,
 .hand .card .title {
- width: calc(100% - 29px);
- margin-left: 29px;
- font-size: min(11.4cqw, calc((100cqw - 46px) / var(--letters)));
+ width: 100%;
+ margin-left: 0;
+ padding-inline: 24px;
+ text-align: center;
+ font-size: min(11.4cqw, calc((100cqw - 50px) / var(--letters)));
+}
+
+#inspect .card .title {
+ width: 100%;
+ margin-left: 0;
+ padding-inline: 9svh;
+ text-align: center;
+ font-size: min(4.2svh, calc((100cqw - 18svh) / var(--letters)));
+}
+
+/* 카드 하단 효과 박스 + 희귀도 색상 구분 (일반: 저채도 밝은 톤 / 고급: 푸른색 / 희귀: 황금색) */
+.card .effect {
+ width: 100%;
+ flex: 1 1 auto;
+ display: block;
+ align-content: center;
+ padding: 5px 7px;
+ margin-top: 3px;
+ border-radius: 6px;
+ border: 1px solid #7d7082;
+ background: linear-gradient(180deg, #4b4052, #382f3f);
+ box-shadow: inset 0 1px 4px #08040e66;
+}
+
+.card.skill .effect {
+ border-color: #6f8a98;
+ background: linear-gradient(180deg, #394f5c, #2b3c47);
+}
+
+.card.power .effect {
+ border-color: #87769a;
+ background: linear-gradient(180deg, #4e425e, #3b3148);
+}
+
+.card.curse .effect,
+.card.rankCurse .effect {
+ border-color: #7c6f6c;
+ background: linear-gradient(180deg, #4d4240, #393130);
+}
+
+.card.rankUncommon .effect {
+ border-color: #65b6ff;
+ background: linear-gradient(180deg, #1b4370, #122c4d);
+ box-shadow: inset 0 0 12px #3b9eff30, inset 0 1px 3px #05112480;
+}
+
+.card.rankRare .effect {
+ border-color: #f6cb5e;
+ background: linear-gradient(180deg, #5d4517, #3a290b);
+ box-shadow: inset 0 0 14px #ffd25a38, inset 0 1px 3px #1c100280;
+}
+
+.card.rankSpecial .effect {
+ border-color: #72d6a8;
+ background: linear-gradient(180deg, #214a3b, #153026);
+ box-shadow: inset 0 0 10px #4ce0a02b;
+}
+
+#inspect .card .effect {
+ padding: 1.8svh 2svh;
+ border-radius: 1.4svh;
+ border-width: 1.5px;
+}
+
+.jobReveal .card .effect {
+ padding: 1.2svh 1.4svh;
 }
 
 #inspect .card.gazingCard .cost {
@@ -1181,12 +1260,350 @@ body:has(.atlas),body:has(.arenaControls){overflow:hidden}
  }
 }
 
+/* 8. v0.12 연출·예약·유물 팝업·보물방·가로 모바일 최적화 */
+.inFlight.burnUp {
+ z-index: 32;
+ box-shadow: 0 0 0 2px #ff9a47, 0 0 32px #ff5e2b99, 0 0 56px #c66cff55;
+}
+
+.hand .card.queued {
+ border-color: #82f0ff;
+ box-shadow: 0 0 0 2px #82f0ff, 0 0 22px #4fd4ff88;
+ transform: translateY(calc(var(--ch) * -.22));
+}
+
+#turnButton.queuedTurn {
+ background: linear-gradient(150deg, #98f0ff, #4ca8d8);
+ color: #0b1b2b;
+ border-color: #c8f7ff;
+ box-shadow: 0 0 16px #58d5ff77;
+}
+
+.flash.relicPop {
+ z-index: 45;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 2px;
+ padding: 6px 10px;
+ border-radius: 14px;
+ background: radial-gradient(circle at 50% 35%, #402756eb, #181022eb);
+ border: 1.5px solid #ffd57a;
+ box-shadow: 0 0 20px #ffc95788, 0 4px 14px #090412cc;
+ color: #ffeab8;
+ font: 700 12px var(--pen);
+ white-space: nowrap;
+}
+
+.flash.relicPop svg {
+ width: 32px;
+ height: 32px;
+ filter: drop-shadow(0 0 6px #ffd47799);
+}
+
+.cardShowcase {
+ position: fixed;
+ inset: 0;
+ z-index: 1205;
+ pointer-events: none;
+ display: grid;
+ place-items: center;
+ background: radial-gradient(ellipse at center, #140a21a8, transparent 66%);
+}
+
+.cardShowcase .card {
+ width: min(34svh, 58vw);
+ height: 50svh;
+ min-height: 0;
+ max-height: none;
+ padding: 1.8svh;
+ gap: .8svh;
+ box-shadow: 0 0 0 2px #f6cf78, 0 0 36px #ffca6e80, 0 10px 44px #0a0414d9;
+}
+
+.cardShowcase .card.upgradedGlow {
+ box-shadow: 0 0 0 3px #9effb8, 0 0 42px #ffe078cc, 0 0 70px #6cff9c66;
+}
+
+.cardShowcase .card .effect {
+ font-size: clamp(13px, 2.2svh, 20px);
+}
+
+.cardShowcase .card .title {
+ font-size: min(2.9svh, calc((100cqw - 56px) / var(--letters)));
+}
+
+/* 보물방 */
+.treasureVault {
+ max-width: 680px;
+ margin: 12px auto;
+ padding: 28px 20px 24px;
+ border-radius: 18px;
+ border: 1px solid #9e774c88;
+ background:
+  radial-gradient(ellipse at 50% 24%, #4f352499, transparent 62%),
+  linear-gradient(180deg, #271a2d, #130c18);
+ box-shadow: inset 0 0 48px #0a040f99, 0 14px 48px #07030e88;
+}
+
+.chestBtn {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 10px;
+ margin: 6px auto;
+ padding: 18px 28px;
+ background: radial-gradient(ellipse at center, #5e3e1e55, transparent 70%);
+ border: 1.5px solid #e0b46777;
+ border-radius: 18px;
+ color: #ffe4a8;
+ font: 700 18px var(--pen);
+}
+
+.chestBtn:hover {
+ border-color: #ffe28e;
+ box-shadow: 0 0 30px #ffcb5c55;
+ transform: translateY(-4px) scale(1.03);
+}
+
+.vaultChest {
+ width: min(260px, 56vw);
+ height: auto;
+ filter: drop-shadow(0 8px 18px #08030ecc);
+ transition: transform .35s ease;
+}
+
+.chestBtn.opening .vaultChest {
+ transform: scale(1.12);
+ filter: brightness(1.6) drop-shadow(0 0 28px #ffd76a);
+}
+
+.chestBtn.opening .chestLid {
+ transform: translateY(-20px) rotate(-28deg) !important;
+ transition: transform .32s cubic-bezier(.18, .9, .3, 1.2);
+}
+
+.treasureVault.opened .vaultChest {
+ width: min(190px, 42vw);
+ margin: 0 auto 4px;
+}
+
+/* 모바일 세로 화면 가로 전환 안내 (터치 기기 세로 모드에서만 노출) */
+#rotatePrompt {
+ display: none;
+ position: fixed;
+ inset: 0;
+ z-index: 2000;
+ background: #100b19f2;
+ padding: 24px;
+ place-items: center;
+ text-align: center;
+}
+
+#rotatePrompt > div {
+ max-width: 360px;
+ background: #221930;
+ border: 1px solid #b58d5c;
+ border-radius: 16px;
+ padding: 22px 18px;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+ #rotatePrompt:not(.dismissed) {
+  display: grid;
+ }
+}
+
+/* 모바일 가로 모드 전용 최적화 (예: 844×390, 915×412, 740×360) */
+@media (max-height: 520px) and (orientation: landscape) {
+ :root {
+  --cw: clamp(82px, min(11vw, 22svh), 114px);
+  --ch: calc(var(--cw) * 1.44);
+  --handW: min(72vw, calc(100vw - 172px));
+ }
+ #app > header {
+  min-height: 32px;
+  padding: 2px 2%;
+ }
+ header button, .mini {
+  font-size: 11px;
+  padding: 3px 7px;
+ }
+ .loadout {
+  padding: 2px 2%;
+  gap: 4px;
+ }
+ .loadout button, .empty {
+  font-size: 10px;
+  padding: 2px 5px;
+ }
+ .field,
+ .field.scene {
+  padding: 6px 2% 2px;
+  --unit: clamp(54px, calc(100svh - 266px), 114px);
+  grid-template-columns: 24% minmax(0, 1fr);
+ }
+ .field.scene.count1 {
+  grid-template-columns: 24% 1fr 34%;
+  --unit: clamp(56px, calc(100svh - 264px), 118px);
+ }
+ .field.scene.count1:has(.pic-giant) {
+  grid-template-columns: 24% 1fr 44%;
+  --unit: clamp(42px, calc((100svh - 278px) / 1.72), 92px);
+  padding-top: 6px;
+ }
+ .field.scene.count1:has(.pic-king, .pic-robot) {
+  --unit: clamp(48px, calc((100svh - 270px) / 1.25), 100px);
+ }
+ .field.scene:is(.count4, .count5, .count6) {
+  --unit: clamp(42px, calc(100svh - 294px), 84px);
+ }
+ .field.scene .foes .enemy:has(.pic-king) .enemyName {
+  margin-bottom: 2px;
+ }
+ .field.scene:is(.count4, .count5, .count6) .foes {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 3px;
+ }
+ .field.scene:is(.count4, .count5, .count6) .foes button.enemy {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+ }
+ .field .round {
+  top: 2px;
+  font-size: 11px;
+ }
+ .field .bar, .field #player .bar, .field .foes .bar {
+  height: 13px;
+  line-height: 11px;
+  font-size: 9px;
+  margin-top: 2px;
+ }
+ .field .foes .enemyName, .field .ename {
+  font-size: 10px;
+ }
+ .field .foes .enemy .plan {
+  font-size: 10px;
+  padding: 1px 5px;
+ }
+ .field .status {
+  min-height: 18px;
+ }
+ .status .stat {
+  font-size: 10px;
+  padding: 0 3px;
+ }
+ .stat .rune {
+  width: 14px;
+  height: 14px;
+ }
+ #app .arenaControls {
+  height: calc(30px + var(--ch) * .54);
+ }
+ .belt {
+  margin: 1px 2% 0;
+ }
+ .belt .energy {
+  min-width: 58px;
+  padding: 2px 8px 2px 6px;
+  font-size: 13px;
+ }
+ #turnButton {
+  font-size: 12px;
+  padding: 4px 10px;
+ }
+ .belt .msg {
+  font-size: 11px;
+ }
+ .tray {
+  height: calc(var(--ch) * .56);
+ }
+ .drawStack {
+  width: 48px;
+  left: 6px;
+ }
+ .rightPiles {
+  right: 6px;
+  gap: 4px;
+ }
+ .rightPiles .pile {
+  width: 46px;
+ }
+ .pile svg {
+  height: 44px;
+ }
+ .pile span {
+  display: none;
+ }
+ .drawStack strong, .rightPiles .pile strong {
+  font-size: 11px;
+  min-width: 18px;
+ }
+ .hand .card {
+  padding: 5px;
+  gap: 2px;
+ }
+ .hand .card .title {
+  min-height: 16px;
+  padding-inline: 20px;
+  font-size: min(11cqw, calc((100cqw - 42px) / var(--letters)));
+ }
+ .hand .card .cost,
+ .hand .card.gazingCard .cost {
+  width: 20px;
+  height: 23px;
+  top: 2px;
+  left: 3px;
+  padding-top: 3px;
+  font-size: 12px;
+ }
+ .flash.relicPop {
+  padding: 3px 7px;
+  font-size: 10px;
+ }
+ .flash.relicPop svg {
+  width: 20px;
+  height: 20px;
+ }
+ .hand .card .effect {
+  font-size: clamp(9px, 8.8cqw, 12px);
+  padding: 3px 4px;
+  line-height: 1.24;
+ }
+ .hand .card .typeTag {
+  font-size: 8px;
+  padding: 0 5px;
+ }
+ .hand .card:hover, .hand .card:focus-visible {
+  transform: translateY(calc(var(--ch) * -.46)) scale(1.16);
+ }
+ .treasureVault {
+  padding: 12px 14px;
+ }
+ .vaultChest {
+  width: 120px;
+ }
+ .lootGrid {
+  margin: 8px auto;
+  padding: 8px;
+ }
+ .lootGrid button {
+  min-height: 42px;
+  padding: 6px 10px;
+  font-size: 14px;
+ }
+}
+
 </style>
 </head><body><div id=app></div><div id=overlay></div>
 <script>
 /** 회의 후 조정할 수치. 몬스터별 수치와 행동은 monsters.js에 둔다. */
 const rules = {
-  limit:6, sauceExhaust:false, dizzyEthereal:true,
+  limit:6, sauceExhaust:true, dizzyEthereal:true,
   flightReduction:0.5, resetFlightHits:false, growWhileDown:true,
   shieldOnBlocked:true, wallCancelsExtras:false,
   immediateSpawn:false, removeBossSummons:false, revealBoss:true,
@@ -1199,9 +1616,9 @@ const rules = {
 // 안정적인 기존 ID를 유지한다. 표기 순서는 CARDS.md 기준이다.
 const cards={
  A01:["수신 거부","일반","스킬",1,"방어도 7, 약화된 적이 있다면 추가 방어도 4","추가 방어도 8"],
- A03:["어, 왜","일반","공격",1,"피해 5를 1회. 이번 턴 스킬을 썼다면 총 2회","조건 충족 시 총 3회"],
+ A03:["어, 왜","일반","공격",1,"피해 5. 이번 턴 스킬을 사용했다면 피해 5를 1회 더 줌","조건 충족 시 2회 더 줌"],
  A04:["무음 모드","일반","스킬",0,"방어도 4, 이번 턴 첫 카드라면 추가 방어도 2","추가 방어도 5"],
- A05:["통화 대기","일반","스킬",0,"이번 턴 먼저 사용한 스킬 수만큼 드로우, 최대 2장","최대 3장"],
+ A05:["통화 대기","일반","스킬",0,"이번 턴 사용한 스킬 수만큼 드로우, 최대 2장","최대 3장"],
  A06:["끊는다","고급","공격",2,"현재 방어도 + (대상 약화 × 2)만큼 피해","약화 배율 4"],
  A07:["스피커폰","고급","공격",1,"모든 적에게 피해 5, 약화 상태인 적마다 방어도 3","적마다 방어도 6"],
  A08:["아직 안 끊었네","고급","스킬",1,"방어도 6, 버린 더미에서 스킬 1장을 선택해 회수","방어도 10"],
@@ -1209,27 +1626,27 @@ const cards={
  A10:["단체 통화 종료","희귀","공격",2,"모든 적에게 현재 방어도만큼 피해, 방어도 전부 제거","방어도 유지"],
  A11:["할 말 다 했나","일반","공격",1,"피해 4, 이번 턴 사용한 스킬마다 피해 4 추가","스킬마다 피해 6 추가"],
  A12:["가징가지잉~","고급","스킬",1,"모든 적에게 약화 1, 취약 1","각각 2"],
- A13:["차단 목록","고급","파워",1,"적에게 약화가 실제 적용될 때마다 방어도 3","방어도 5"],
+ A13:["차단 목록","고급","파워",1,"적에게 약화가 부여될 때마다 방어도 3","방어도 5"],
  A14:["끊으라고","희귀","공격",2,"대상의 약화 수치만큼 피해 6 반복","타격당 피해 9"],
  A15:["수신자 부담","고급","스킬",2,"방어도 14, 모든 적에게 약화 2","방어도 18, 약화 3"],
  A16:["배터리 1%","희귀","공격",3,"피해 28, 대상이 약화 상태라면 에너지 2 반환","피해 36"],
  B01:["고백","일반","공격",1,"피해 6, 사랑 2, 뚱녀 소환 중 추가 피해 5","추가 피해 10"],
  B02:["우산 하나","일반","스킬",1,"방어도 5, 사랑 2, 뚱녀 소환 중 뚱녀 체력 3 회복","회복 7"],
- B03:["눈맞춤","일반","스킬",0,"사랑 1, 드로우 1, 뚱녀 소환 중 추가 드로우 1","사랑 2"],
+ B03:["눈맞춤","일반","스킬",0,"사랑 1, 드로우 1, 뚱녀 소환 중 추가 드로우 1","사랑 2, 추가 드로우 2"],
  B04:["같이 찍힌 사진","일반","공격",1,"모든 적에게 피해 4, 사랑 2, 뚱녀 소환 중 추가 광역 피해 4","추가 광역 피해 8"],
  B05:["추격","고급","스킬",1,"사랑 3, 뚱녀 소환 중 모든 적에게 약화 2와 취약 2","약화와 취약 각각 3"],
  B07:["따라잡았다","고급","공격",2,"피해 10, 사랑 4. 뚱녀가 있거나 이번에 소환하면 에너지 2 반환","사랑 6"],
  B08:["데이트 신청","고급","스킬",1,"사랑 3, 뽑을 카드 더미에서 사랑 카드 1장을 손으로 가져옴","비용 0"],
  B09:["순애","희귀","파워",2,"매 턴 첫 사랑 획득량 2배","비용 1"],
  B10:["사랑의 무게","희귀","공격",2,"모든 적에게 현재 사랑만큼 피해, 이후 사랑 3. 뚱녀 소환 중에는 뚱녀 최대 체력만큼 광역 피해","비용 1"],
- B11:["사랑의 돌진","일반","공격",2,"피해 10+현재 사랑. 뚱녀 소환 중에는 뚱녀 현재 체력만큼 피해","사랑 또는 뚱녀 체력 계수 1.5배, 소수점 버림"],
+ B11:["사랑의 돌진","일반","공격",2,"피해 10 + 현재 사랑. 뚱녀 소환 중에는 뚱녀 현재 체력만큼 피해","사랑 또는 뚱녀 체력 계수 1.5배, 소수점 버림"],
  B12:["뚱녀의 형상","희귀","파워",3,"다음 턴부터 매 턴 시작 시 뚱녀 공격 카드 피해 +7 누적 (이번 전투)","매 턴 피해 +10"],
  B13:["사랑의 매","고급","공격",1,"뚱녀 체력 5 감소, 피해 18","뚱녀 체력 감소량 2"],
  B14:["집착","고급","파워",1,"매 턴 종료 시 사랑 2","사랑 3"],
  B15:["헤어지자","희귀","스킬",0,"뚱녀 제거, 뚱녀 현재 체력 10마다 에너지 1 및 드로우 1, 소멸","기준 체력 7"],
  B16:["거대한 포옹","희귀","공격",3,"피해 10을 3회, 사랑 4. 뚱녀 소환 중에는 4회","피해 14, 사랑 6"],
  C01:["가상공간 진입","고급","스킬",2,"불가침 1, 소멸","비용 1"],
- C02:["현실 간섭","일반","공격",0,"불가침 × 6 피해. 불가침이 없으면 피해 4","불가침 배율 9"],
+ C02:["현실 간섭","일반","공격",0,"피해 4 + 불가침 × 6","불가침 × 9"],
  C03:["접근 차단","일반","스킬",1,"방어도 6, 불가침 상태라면 드로우 2","드로우 3"],
  C05:["강제 접속","고급","스킬",0,"불가침 1, 예약 · 다음 턴 에너지 2 감소, 소멸","에너지 감소량 1"],
  C06:["접속 예약","고급","스킬",1,"예약 · 3턴 후 불가침 3, 소멸","2턴 후 발동"],
@@ -1252,13 +1669,13 @@ const cards={
  D11:["모드 충돌","일반","스킬",0,"다른 손패 카드 1장 선택 소멸, 에너지 1","드로우 1 추가"],
  D12:["세이브 로드","고급","스킬",1,"이번 턴 마지막으로 사용한 공격 또는 스킬 카드의 복사본을 손에 생성, 소멸","복사본의 이번 턴 비용 0"],
  D13:["모드 중독","희귀","파워",2,"카드가 소멸할 때마다 모든 적에게 피해 4","피해 6"],
- D14:["새벽 전화","희귀","파워",1,"한 턴에 실제 지불 비용이 0인 카드를 3장 사용할 때마다 힘 1, 민첩 1","2장마다 발동"],
+ D14:["새벽 전화","희귀","파워",2,"소모 에너지가 0인 카드를 3장 사용할 때마다 힘 1, 민첩 1","2장마다 발동"],
  D15:["빠른 저장","일반","스킬",0,"방어도 3, 손패 카드 1장을 뽑을 카드 더미 맨 위에 놓음","방어도 6"],
  D16:["바닐라 회귀","고급","공격",1,"피해 8, 이번 전투에서 소멸된 카드마다 피해 2 추가","소멸마다 피해 3 추가"],
  D17:["모드 배열 정리","고급","스킬",1,"뽑을 카드 더미 위 3장을 보고 1장을 손으로 가져오고 나머지는 버림","비용 0"],
  D18:["모드 팩 설치","고급","스킬",2,"드로우 3, 이번에 뽑은 카드들의 이번 턴 비용 1 감소, 소멸","드로우 4"],
  D19:["블루스크린","희귀","공격",2,"손패의 다른 카드를 모두 소멸. 소멸한 카드마다 모든 적에게 피해 8, 소멸","소멸당 피해 11"],
- E01:["롤러코스터","일반","스킬",1,"예약 · 2턴 후 모든 적에게 피해 18","1턴 후 발동"],
+ E01:["롤러코스터","일반","스킬",1,"예약 · 2턴 후 모든 적에게 피해 18","피해 24"],
  E02:["회전목마","일반","스킬",1,"예약 · 다음 턴부터 3턴 동안 매 턴 시작 시 방어도 5","4턴 동안"],
  E03:["자이로드롭","고급","스킬",2,"예약 · 2턴 후 무작위 적에게 피해 40","피해 55"],
  E04:["범퍼카","일반","공격",1,"무작위 적에게 피해 4를 3회","4회"],
@@ -1276,7 +1693,7 @@ const cards={
  D01:["난 가징이다","일반","공격",1,"피해 8. 사용 후 이번 전투의 모든 난 가징이다 피해 +4","사용 시 피해 +6 누적"],
  D02:["탕수육인 줄","일반","공격",1,"피해 7, 드로우 1, 뽑은 카드가 스킬이면 방어도 3","방어도 7"],
  D03:["가지볶음","일반","공격",1,"모든 적에게 피해 6","피해 9"],
- D05:["국번 없이","고급","공격",1,"피해 8, 이번 턴 0코스트 카드를 사용했다면 취약 2","취약 4"],
+ D05:["국번 없이","고급","공격",1,"피해 8, 이번 턴 0코스트 카드를 사용했다면 취약 2","취약 3"],
  F01:["술 한잔","고급","스킬",0,"플레이어 체력 3 감소, 힘 2, 소멸","체력 감소량 1"],
  F02:["가지 탕수육","일반","공격",1,"피해 8, 대상에게 방어도가 없으면 추가 피해 3","피해 11, 추가 피해 4"],
  F03:["다크서클","일반","공격",0,"피해 4, 대상에게 약화 1","피해 7"],
@@ -1316,7 +1733,7 @@ let b=node(i,pick(choices));if(!a.to.includes(b)){a.to.push(b);b.p.push(a)}a=b
 }}
 let all=cols.flatMap(c=>[...c.values()].sort((a,b)=>a.y-b.y))
 for(let a of all){
-let i=a.i+1,w=i<=5?[60,25,0,0,15,0]:i<=8?[35,20,20,15,10,0]:[30,20,20,15,10,5]
+let i=a.i+1,w=i<=5?[60,25,0,0,15,0]:i<=8?[35,20,20,15,10,0]:[30,25,20,15,10,0]
 for(let b of a.p)if([2,3,4].includes(b.t))w[b.t]=0
 if(i===13)w[3]=0
 let r=rand()*w.reduce((x,y)=>x+y)
@@ -1398,11 +1815,13 @@ function card(c,action='',disable=false,up=false,detailMode=false){
  const baseCost=printedCost(c),actual=c.id==='Z'||baseCost==null?null:cost(c)
  const overcost=inHand&&actual!==null&&actual>f.en
  const cheap=(c.u&&c.id in upgradeCost)||(inHand&&actual!==null&&actual<baseCost)
- return `<button data-card="${c.id}" data-up="${+c.u}" style="--letters:${Math.max(5,unit+.3)}" class="card ${isGazingCard(c)?'gazingCard':''} ${inHand&&primed(c)?'primed':''} ${skill(c)?'skill':type==='파워'?'power':type==='상태 이상'?'curse':''} ${c.keep?'held':''} ${overcost?'overcost':''}" ${disable?'disabled title="'+(inHand?reason(c):'')+'"':''} ${action?'onclick="'+action+'"':''}><span class="cost ${cheap?'improved':''}">${actual===null?'×':actual}</span><span class=title>${title}</span><span class="picture">${ill(c.id)}<span class=typeTag>${type}</span></span>${detailMode?'<span class=kind>'+rank+'</span>':''}<span class=effect>${paintWords(description(c))}</span>${c.keep?'<b>보존</b>':''}</button>`
+ const rankCls=({기본:'rankBasic',일반:'rankCommon',고급:'rankUncommon',희귀:'rankRare',특수:'rankSpecial',임시:'rankCurse'})[rank]||''
+ const clickAction=action||(!detailMode?"detail('"+c.id+"',"+!!c.u+")":'')
+ return `<button data-card="${c.id}" data-up="${+c.u}" style="--letters:${Math.max(5,unit+.3)}" class="card ${rankCls} ${isGazingCard(c)?'gazingCard':''} ${inHand&&primed(c)?'primed':''} ${skill(c)?'skill':type==='파워'?'power':type==='상태 이상'?'curse':''} ${c.keep?'held':''} ${overcost?'overcost':''}" ${disable?'disabled title="'+(inHand?reason(c):'')+'"':''} ${clickAction?'onclick="'+clickAction+'"':''}><span class="cost ${cheap?'improved':''}">${actual===null?'×':actual}</span><span class=title>${title}</span><span class="picture">${ill(c.id)}<span class=typeTag>${type}</span></span>${detailMode?'<span class=kind>'+rank+'</span>':''}<span class=effect>${paintWords(description(c))}</span>${c.keep?'<b>보존</b>':''}</button>`
 }
-function closeBox(){hideTip();$("app").inert=busy;$('overlay').innerHTML=''}
+function closeBox(){hideTip();$("app").inert=busy&&!!activeTurnLock;$('overlay').innerHTML=''}
 function box(title,content,locked=false){hideTip();$("app").inert=true;$('overlay').innerHTML=`<div class=mask><div class=modal><div class=sticky><b>${title}</b>${locked?'':btn('닫기 ×','closeBox()','mini')}</div>${content}</div></div>`}
-function listBox(title,cs){box(title,'<div class=grid>'+cs.map(c=>card(c,'',false,true)).join('')+'</div>')}
+function listBox(title,cs){box(title,'<div class=grid>'+cs.map(c=>card(c,"detail('"+c.id+"',"+!!c.u+")",false,true)).join('')+'</div>')}
 
 </script>
 <script>
@@ -1416,7 +1835,7 @@ const frames={"bath":[313,313,0,21,306,274],"cloud":[313,313,3,6,305,299],"flake
 const castArt={
  soup:{size:.68,lift:.03,x:0,idle:'ooze'},cloud:{size:.73,lift:.22,x:0,idle:'drift'},
  bath:{size:.84,lift:0,x:0,idle:'ooze'},large:{size:.93,lift:0,x:0,idle:'ooze'},
- giant:{size:1.38,lift:0,x:0,idle:'ooze'},king:{size:1.19,lift:0,x:0,idle:'breath'},
+ giant:{size:1.72,lift:0,x:0,idle:'ooze'},king:{size:1.19,lift:0,x:0,idle:'breath'},
  pilot:{size:.98,lift:0,x:0,idle:'breath'},robot:{size:1.18,lift:0,x:0,idle:'prowl'},
  hero:  {size:1,    lift:0, x:0, idle:'breath'},
  pet:   {size:1.18, lift:0, x:0, idle:'sway'},
@@ -1660,6 +2079,7 @@ const pieces={
  elite:['문지기의 발걸음',112,46,[0,1,0,4,5,3,1,4],[5,5,0,3,2,0,1,0,6,0,5,4,3,0,2,0],'x..xx.oo','x.xx.yx.',.86],
  boss:['왕의 식탁',124,48,[0,5,3,4,0,6,1,4],[1,0,1,5,0,6,5,3,8,0,0,7,5,3,2,0],'x.oxx.ox','x.yxx.y.',1],
  shop:['수상한 거스름돈',88,53,[0,3,1,4,2,5,1,4],[3,0,0,5,0,0,3,2,0,1,0,0,6,0,5,0],'x...o..o','x..y..y.',.29],
+ chest:['숨겨진 보물고',86,55,[0,4,5,3,0,2,5,4],[5,0,3,5,6,0,5,3,2,0,3,5,6,0,5,0],'x...o..o','x..y..x.',.38],
  rest:['등불이 꺼지면',66,50,[5,2,6,0,3,5,2,4],[3,0,0,0,5,0,6,0,5,0,0,3,0,0,2,0],'........','x.......',.18]
 }
 const score=(()=>{
@@ -1750,7 +2170,7 @@ const score=(()=>{
    if(s==='battle'){
      const tier=encounters[f.e].tier
      s=tier==='boss'||tier==='elite'?tier:'normal'
-   }else if(['prize','event','chest'].includes(s))s='map'
+   }else if(['prize','event'].includes(s))s='map'
    else if(!pieces[s])s='menu'
    set(s)
  }
@@ -1810,12 +2230,19 @@ function label(pt,text,cls='',index=0){
    {opacity:0,transform:'translateY(-76px) scale(.93)'}
  ],610,text)
 }
-function changeHp(id,hp,max){
+function changeHp(id,hp,max,armor){
  const el=id?findEl('[data-uid="'+id+'"]'):$('player')
  if(!el||!max)return
  const bar=el.querySelector('.bar')
  bar.querySelector('i').style.width=100*hp/max+'%'
  bar.querySelector('span').textContent=hp+' / '+max
+ if(armor!=null){
+   if(armor>0)bar.classList.add('guarded');else bar.classList.remove('guarded')
+   const badge=bar.querySelector('.armor')
+   if(armor>0){
+     if(badge)badge.innerHTML=icon('shield','#9adcff')+armor
+   }else badge?.remove()
+ }
  if(!id)findEl('header .hp').textContent='♥ '+hp+'/'+r.maxHp
 }
 function cueStatus(s,i=0){
@@ -1884,7 +2311,7 @@ function impact(s,frame,index,count){
  const style=hitStyle(s,frame),block=style==='block',heavy=style==='heavy'
  const power=(s.id?1:-1)*(block?3:Math.min(24,5+s.power*.85))
  hitSound(s,frame,count)
- changeHp(s.id,s.hp,s.max)
+ changeHp(s.id,s.hp,s.max,s.id?s.armor:s.guard)
  if(s.broken){
    const meter=findEl(s.id?'[data-uid="'+s.id+'"] .bar':'#player .bar')
    meter?.classList?.remove('guarded')
@@ -1942,25 +2369,42 @@ function cardJourney(source,burn,power){
  const centerX=vw()/2,centerY=vh()*.46
  const pos=(x,y,s,r=0)=>`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`
  source.style.visibility='hidden'
- clone.classList.add('inFlight');clone.classList.remove('picked','overcost')
+ clone.classList.add('inFlight');clone.classList.remove('picked','overcost','queued')
  clone.style.width=source.offsetWidth+'px'
  clone.style.height=source.offsetHeight+'px'
  document.body.append(clone)
+ if(burn){
+   clone.classList.add('burnUp')
+   const a=move(clone,[
+    {transform:pos(box.left+box.width/2,box.top+box.height/2,1),opacity:1,clipPath:'inset(0 0 0 0)'},
+    {transform:pos(centerX,centerY,1.26,-2),offset:.28,opacity:1,filter:'brightness(1.25)',clipPath:'inset(0 0 0 0)'},
+    {transform:pos(centerX,centerY-6,1.3,1),offset:.56,opacity:1,filter:'brightness(1.9) sepia(.75) saturate(2.8)',clipPath:'inset(0 0 0 0)'},
+    {transform:pos(centerX,centerY-32,1.16,-4),offset:1,opacity:0,filter:'brightness(3.2) sepia(1) saturate(4.2) contrast(1.4)',clipPath:'inset(0 0 100% 0)'}
+   ],720,0,'ease-in-out',true)
+   if(a)a.oncancel=a.onfinish=()=>clone.remove()
+   else clone.remove()
+   setTimeout(()=>{
+     ring({x:centerX,y:centerY},'amber',true)
+     spray({x:centerX,y:centerY},'red',16,-40)
+     spray({x:centerX,y:centerY},'amber',12,-55)
+   },290*speedFactor())
+   setTimeout(()=>ring(destination,'lilac'),620*speedFactor())
+   return
+ }
  const a=move(clone,[
   {transform:pos(box.left+box.width/2,box.top+box.height/2,1),opacity:1},
   {transform:pos(centerX,centerY,1.17,-3),offset:.32,filter:'brightness(1.55)',opacity:1},
   {transform:pos(centerX,centerY,1.08),offset:.59,opacity:1,filter:'brightness(1.1)'},
-  {transform:pos(destination.x,destination.y,.17,burn?-42:25),opacity:0,filter:burn?'brightness(3.2) saturate(1.4)':'brightness(1.35)'}
- ],405,0,'linear',true)
+  {transform:pos(destination.x,destination.y,.17,25),opacity:0,filter:'brightness(1.35)'}
+ ],450,0,'linear',true)
  if(a)a.oncancel=a.onfinish=()=>clone.remove()
  else clone.remove()
  setTimeout(()=>{
-   ring({x:centerX,y:centerY},burn?'red':power?'lilac':'amber')
-   if(burn||power)spray({x:centerX,y:centerY},burn?'amber':'lilac',10,-30)
- },110*speedFactor())
- if(burn)setTimeout(()=>ring(destination,'lilac'),340*speedFactor())
+   ring({x:centerX,y:centerY},power?'lilac':'amber')
+   if(power)spray({x:centerX,y:centerY},'lilac',10,-30)
+ },120*speedFactor())
 }
-function exhaustCardMove(m,cards){
+function exhaustCardMove(m,cards,idx=0,total=1){
  if(!speedFactor())return
  const source=m.index>=0?cards[m.index]:null
  const dest=point(findEl('.exhaustStack'))||point(findEl('.discardStack'))||{x:vw()*.92,y:vh()*.88}
@@ -1971,49 +2415,140 @@ function exhaustCardMove(m,cards){
    sx=b.left+b.width/2;sy=b.top+b.height/2
    source.style.visibility='hidden'
    clone=source.cloneNode(true)
-   clone.classList.add('inFlight','exhaustFlight');clone.classList.remove('picked','overcost')
+   clone.classList.add('inFlight','exhaustFlight','burnUp');clone.classList.remove('picked','overcost','queued')
    clone.style.width=source.offsetWidth+'px'
    clone.style.height=source.offsetHeight+'px'
  }else{
    const fallback=point(findEl('.hand'))
    if(fallback){sx=fallback.x;sy=fallback.y}
-   clone=flightCard(m.card,'exhaustFlight')
+   clone=flightCard(m.card,'exhaustFlight burnUp')
  }
  if(!clone?.animate)return
+ const spread=(idx-(total-1)/2)*Math.min(76,(vw()*.5)/Math.max(1,total))
+ const cx=vw()/2+spread,cy=vh()*.46
  const pos=(x,y,s,r=0)=>`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`
- const mx=(sx*2+dest.x)/3,my=Math.min(sy,dest.y)-72
  document.body.append(clone)
  const a=move(clone,[
-  {transform:pos(sx,sy,1,0),opacity:1,easing:'cubic-bezier(.25,.8,.3,1)'},
-  {transform:pos(mx,my,.92,-7),offset:.34,filter:'brightness(1.35)',opacity:1,easing:'cubic-bezier(.55,.05,.75,.3)'},
-  {transform:pos(dest.x,dest.y,.18,-34),opacity:0,filter:'brightness(2.8) saturate(1.4)'}
- ],380,0,'linear',true)
+  {transform:pos(sx,sy,1,0),opacity:1,clipPath:'inset(0 0 0 0)'},
+  {transform:pos(cx,cy,1.24,-2),offset:.3,opacity:1,filter:'brightness(1.25)',clipPath:'inset(0 0 0 0)'},
+  {transform:pos(cx,cy-6,1.28,2),offset:.58,opacity:1,filter:'brightness(2.1) sepia(.8) saturate(3)',clipPath:'inset(0 0 0 0)'},
+  {transform:pos(cx,cy-34,1.12,-5),offset:1,opacity:0,filter:'brightness(3.3) sepia(1) saturate(4.5)',clipPath:'inset(0 0 100% 0)'}
+ ],680,0,'ease-in-out',true)
  if(a)a.oncancel=a.onfinish=()=>clone.remove()
  else clone.remove()
- setTimeout(()=>{ring(dest,'lilac');spray(dest,'lilac',7,-14)},300*speedFactor())
+ setTimeout(()=>{
+   ring({x:cx,y:cy},'amber')
+   spray({x:cx,y:cy},'red',12,-36)
+   spray({x:cx,y:cy},'amber',9,-48)
+ },280*speedFactor())
+ setTimeout(()=>{ring(dest,'lilac');spray(dest,'lilac',5,-12)},580*speedFactor())
 }
 function createCardMove(m,idx=0,total=1){
  if(!speedFactor())return
  const clone=flightCard(m.card,'cardSpawn')
- if(idx<3)sfx(m.from==='copy'?'draw':'debuff',.66)
+ if(idx<3)sfx(m.from==='copy'?'draw':'debuff',.74)
  if(!clone?.animate)return
- const orig=(m.from==='enemy'&&point(actorNode(m.source)))||point(findEl(m.from==='enemy'?'.foes':'.heroArt'))||{x:vw()/2,y:vh()*.44}
+ const fromEnemy=m.from==='enemy'
+ const orig=(fromEnemy&&point(actorNode(m.source)))||point(findEl(fromEnemy?'.foes':'.heroArt'))||{x:vw()/2,y:vh()*.44}
  const dest=point(findEl(m.to==='bin'?'.discardStack':m.to==='out'?'.exhaustStack':'.hand'))||{x:vw()*(m.to==='hand'?.5:.85),y:vh()*.88}
- const spread=(idx-(total-1)/2)*Math.min(62,(vw()*.46)/Math.max(1,total))
- const midX=m.from==='copy'?vw()/2+spread:Math.max(110,Math.min(vw()-110,(orig.x+vw()/2)/2+spread))
- const midY=m.from==='copy'?vh()*.44:Math.max(145,Math.min(vh()*.5,orig.y+16))
- const tilt=(idx-(total-1)/2)*3.5
+ const spread=(idx-(total-1)/2)*Math.min(72,(vw()*.48)/Math.max(1,total))
+ const midX=vw()/2+spread
+ const midY=vh()*.44
+ const tilt=(idx-(total-1)/2)*3.2
  const pos=(x,y,s,r=0)=>`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`
  document.body.append(clone)
+ const dur=fromEnemy?1080:660
+ const peak=fromEnemy?1.22:.96
  const a=move(clone,[
-  {transform:pos(orig.x,orig.y,.28,m.from==='enemy'?10:-8),opacity:0,filter:'brightness(1.7)',easing:'cubic-bezier(.16,1,.3,1)'},
-  {transform:pos(midX,midY,.94,tilt),offset:.24,opacity:1,filter:'brightness(1.06)',easing:'linear'},
-  {transform:pos(midX,midY-4,.96,tilt*.5),offset:.62,opacity:1,filter:'brightness(1.02)',easing:'cubic-bezier(.5,.05,.75,.28)'},
+  {transform:pos(orig.x,orig.y,.28,fromEnemy?10:-8),opacity:0,filter:'brightness(1.7)',easing:'cubic-bezier(.16,1,.3,1)'},
+  {transform:pos(midX,midY,peak,tilt),offset:.20,opacity:1,filter:'brightness(1.12)',easing:'linear'},
+  {transform:pos(midX,midY-5,peak,tilt*.4),offset:fromEnemy?.68:.60,opacity:1,filter:'brightness(1.04)',easing:'cubic-bezier(.5,.05,.75,.28)'},
   {transform:pos(dest.x,dest.y,.2,m.to==='hand'?0:18),opacity:0,filter:'brightness(1.55)'}
- ],620,0,'linear',true)
+ ],dur,0,'linear',true)
  if(a)a.oncancel=a.onfinish=()=>clone.remove()
  else clone.remove()
- setTimeout(()=>ring(dest,m.from==='copy'?'lilac':'amber'),520*speedFactor())
+ if(fromEnemy)setTimeout(()=>{ring({x:midX,y:midY},'lilac');spray({x:midX,y:midY},'amber',8,-20)},200*speedFactor())
+ setTimeout(()=>ring(dest,m.from==='copy'?'lilac':'amber'),(dur-120)*speedFactor())
+}
+function showcaseCard(kind,beforeCard,afterCard=null){
+ const scale=speedFactor()
+ if(!scale||!beforeCard||typeof document.body?.animate!=='function'){
+   if(kind==='upgrade')sfx('upgrade')
+   else if(kind==='remove')sfx('exhaust')
+   return
+ }
+ const wrap=document.createElement('div')
+ wrap.className='cardShowcase '+kind
+ const cx=vw()/2,cy=vh()*.47
+ wrap.innerHTML=card(beforeCard,'',false,true,true)
+ const face=wrap.firstElementChild
+ if(!face)return
+ face.removeAttribute('onclick')
+ face.style.pointerEvents='none'
+ document.body.append(wrap)
+ const deckPt=point(findEl('header [aria-label="덱"]'))||{x:vw()*.82,y:34}
+ if(kind==='upgrade'&&afterCard){
+   sfx('play',.7)
+   move(face,[{opacity:0,transform:'scale(.55) translateY(36px)'},{opacity:1,transform:'scale(1.12) translateY(0)'}],320,0,'cubic-bezier(.16,1,.3,1)',true)
+   setTimeout(()=>{
+     if(!wrap.isConnected)return
+     sfx('upgrade')
+     wrap.innerHTML=card(afterCard,'',false,true,true)
+     const upFace=wrap.firstElementChild
+     upFace.removeAttribute('onclick')
+     upFace.classList.add('upgradedGlow')
+     ring({x:cx,y:cy},'amber',true)
+     spray({x:cx,y:cy},'amber',20,-34)
+     move(upFace,[
+       {transform:'scale(1.32) rotate(-3deg)',filter:'brightness(2.3)'},
+       {transform:'scale(1.14) rotate(0deg)',filter:'brightness(1.1)',offset:.26},
+       {transform:'scale(1.14) rotate(0deg)',filter:'brightness(1)',offset:.70},
+       {transform:`translate(${deckPt.x-cx}px,${deckPt.y-cy}px) scale(.16) rotate(16deg)`,opacity:0,filter:'brightness(1.6)'}
+     ],1180,0,'ease-in-out',true)
+     setTimeout(()=>ring(deckPt,'amber'),1050*scale)
+     setTimeout(()=>wrap.remove(),1220*scale)
+   },360*scale)
+ }else if(kind==='remove'){
+   sfx('exhaust')
+   move(face,[
+     {opacity:0,transform:'scale(.7) translateY(20px)',clipPath:'inset(0 0 0 0)'},
+     {opacity:1,transform:'scale(1.12) translateY(0)',offset:.24,clipPath:'inset(0 0 0 0)'},
+     {opacity:1,transform:'scale(1.16) rotate(-2deg)',filter:'brightness(1.9) sepia(.8) saturate(3)',offset:.56,clipPath:'inset(0 0 0 0)'},
+     {opacity:0,transform:'scale(.92) translateY(-34px) rotate(6deg)',filter:'brightness(3) sepia(1) saturate(4)',clipPath:'inset(0 0 100% 0)'}
+   ],860,0,'ease-in-out',true)
+   setTimeout(()=>{ring({x:cx,y:cy},'red',true);spray({x:cx,y:cy},'red',18,-36)},360*scale)
+   setTimeout(()=>wrap.remove(),900*scale)
+ }else{
+   const targetCard=afterCard||beforeCard
+   sfx('draw')
+   if(kind==='transform'&&afterCard){
+     move(face,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.12)'}],300,0,'ease-out',true)
+     setTimeout(()=>{
+       if(!wrap.isConnected)return
+       sfx('inv',.75)
+       wrap.innerHTML=card(targetCard,'',false,true,true)
+       const nf=wrap.firstElementChild
+       nf.removeAttribute('onclick')
+       ring({x:cx,y:cy},'lilac',true);spray({x:cx,y:cy},'lilac',16,-30)
+       move(nf,[
+         {transform:'scale(1.24) rotateY(90deg)',filter:'brightness(2.2)'},
+         {transform:'scale(1.12) rotateY(0deg)',filter:'brightness(1)',offset:.3},
+         {transform:'scale(1.12)',offset:.66},
+         {transform:`translate(${deckPt.x-cx}px,${deckPt.y-cy}px) scale(.16)`,opacity:0}
+       ],980,0,'ease-in-out',true)
+       setTimeout(()=>wrap.remove(),1020*scale)
+     },320*scale)
+   }else{
+     move(face,[
+       {opacity:0,transform:'scale(.6) translateY(24px)'},
+       {opacity:1,transform:'scale(1.12)',offset:.26},
+       {opacity:1,transform:'scale(1.12)',offset:.64},
+       {transform:`translate(${deckPt.x-cx}px,${deckPt.y-cy}px) scale(.16)`,opacity:0}
+     ],960,0,'ease-in-out',true)
+     setTimeout(()=>ring(deckPt,'amber'),820*scale)
+     setTimeout(()=>wrap.remove(),1000*scale)
+   }
+ }
 }
 function timeline(frame,list,scale,done){
  const card=frame.card
@@ -2059,40 +2594,40 @@ function timeline(frame,list,scale,done){
    counts.set(key,s.idx+1)
  }
  const deliberate=!card&&scale===1
- const density=Math.min(1,1150/(strikes.length*91+order.length*68||1))
+ const density=Math.min(1,1400/(strikes.length*91+order.length*68||1))
  let last=0,offset=0,previous
  const used=new Set()
  for(const s of strikes){
    const heavy=s.power>=16
    const key=card?s.id:s.source,n=counts.get(key)
-   if(!card&&previous!=null&&key!==previous)offset=last+(deliberate?280:62)*density
-   const start=offset+s.idx*(deliberate?255:104)*density
-   const tempo=deliberate?1.85:1
-   const when=start+(heavy?145:88)*tempo
+   if(!card&&previous!=null&&key!==previous)offset=last+(deliberate?440:78)*density
+   const start=offset+s.idx*(deliberate?380:115)*density
+   const tempo=deliberate?2.2:1.12
+   const when=start+(heavy?155:94)*tempo
    previous=key
    last=Math.max(last,when)
    const launchKey=(s.source||0)+'/'+s.idx
    if(!used.has(launchKey)){next(start,()=>launch(s,frame,n>1,tempo));used.add(launchKey)}
    next(when,()=>impact(s,frame,s.idx,n))
  }
- let end=last+(strikes.some(s=>s.dead||s.pet&&!s.petLeft)?251:strikes.some(s=>s.power>=16)?218:145)
- if(!strikes.length)end=178
- if(deliberate)end+=260
+ let end=last+(strikes.some(s=>s.dead||s.pet&&!s.petLeft)?280:strikes.some(s=>s.power>=16)?240:165)
+ if(!strikes.length)end=210
+ if(deliberate)end+=420
  let moveEnd=0
  exhaustMoves.forEach((m,idx)=>{
-   const start=idx*55
-   if(!start)exhaustCardMove(m,cards)
-   else next(start,()=>exhaustCardMove(m,cards))
-   moveEnd=Math.max(moveEnd,start+390)
+   const start=idx*75
+   if(!start)exhaustCardMove(m,cards,idx,exhaustMoves.length)
+   else next(start,()=>exhaustCardMove(m,cards,idx,exhaustMoves.length))
+   moveEnd=Math.max(moveEnd,start+700)
  })
  const createMoves=moves.filter(m=>m.kind==='create')
  if(createMoves.length){
-   const base=card&&!card.scheduled?170:Math.max(last,120)
-   const gap=createMoves.length>3?75:105
+   const base=card&&!card.scheduled?180:Math.max(last,140)
+   const gap=createMoves.length>3?95:130
    createMoves.forEach((m,idx)=>{
      const start=base+idx*gap
      next(start,()=>createCardMove(m,idx,createMoves.length))
-     moveEnd=Math.max(moveEnd,start+630)
+     moveEnd=Math.max(moveEnd,start+(m.from==='enemy'?1100:670))
    })
  }
  let i=0
@@ -2100,13 +2635,14 @@ function timeline(frame,list,scale,done){
    if(['strike','split','spawn','morph','love','rise'].includes(s.kind))continue
    const index=i++
    next(Math.max(last,28)+Math.min(48,index*18),()=>cueStatus(s,index))
-   if(['fall','missed'].includes(s.kind))end=Math.max(end,last+315)
+   if(['fall','missed'].includes(s.kind))end=Math.max(end,last+340)
  }
  if(list.some(s=>s.kind==='split')){
    for(const e of frame.old)if(f.enemies.some(c=>c.parent===e.uid)&&!alive(e.uid))
      move(actorNode(e.uid),[{scale:'1'},{scale:'1.28 .64',opacity:.4}],end,0,'ease-in',true)
  }
- next(Math.max(card&&frame.i>=0?Math.max(end,415):end,moveEnd),done)
+ const cardBurn=card&&!card.scheduled&&card.id!=='choice'&&!!(f.out.includes(card)||frame.willBurn)
+ next(Math.max(card&&frame.i>=0?Math.max(end,cardBurn?730:470):end,moveEnd),done)
 }
 function deal(old=[]){
  if(!speedFactor()){if(f.hand.some(c=>!old.includes(c)))sfx('draw',.52);return}
@@ -2208,7 +2744,7 @@ function save(){if(r.lab)return;try{if(['won','lost'].includes(r.page)){localSto
 <script>
 function home(){
  window.scrollTo(0,0);closeBox();load();r=null;f=null;score.sync()
- show(`<section class=tower><nav>${stored?btn('이어하기','resume()'):''}${btn('새 모험','setup()')}${btn('튜토리얼','lesson()')}${btn('전투 연습','labMenu()')}${btn('도감','archive()')}${btn('설정','settings()')}${btn('게임 종료','exitGame()')}</nav></section>`)
+ show(`<section class=tower><nav>${stored?btn('이어하기','resume()'):''}${btn('새 모험','setup()')}${btn('튜토리얼','lesson()')}${book.all?btn('전투 연습','labMenu()'):''}${btn('도감','archive()')}${btn('설정','settings()')}${btn('게임 종료','exitGame()')}</nav></section>`)
 }
 function setup(){
  show(`<section class="tower choose"><div><h2>캐릭터 선택</h2><div class=roster>
@@ -2276,14 +2812,40 @@ function triggerRelic(i){
  if(!has(i))return false
  triggered.add(i);return true
 }
+function popRelicHead(i,idx=0){
+ if(!speedFactor()||r?.page!=='battle')return
+ const el=actorNode(0),pt=point(el)
+ if(!pt)return
+ const [name]=relics[i]||['가지']
+ const node=document.createElement('div')
+ node.className='flash relicPop'
+ node.innerHTML=`${sig(relicGlyph(i))}<span>${name}</span>`
+ node.style.left=(pt.x+(idx%3-1)*24)+'px'
+ node.style.top=Math.max(46,pt.y-pt.h*.72)+'px'
+ document.body.append(node)
+ const a=move(node,[
+  {opacity:0,transform:'translate(-50%,14px) scale(.55)'},
+  {opacity:1,transform:'translate(-50%,-10px) scale(1.08)',offset:.22},
+  {opacity:1,transform:'translate(-50%,-24px) scale(1)',offset:.72},
+  {opacity:0,transform:'translate(-50%,-52px) scale(.9)'}
+ ],880,idx*180,'ease-out')
+ if(a)a.onfinish=a.oncancel=()=>node.remove()
+ else node.remove()
+}
 function highlightRelics(){
  if(triggered.size)sfx('relic',.58)
+ let idx=0
  for(const i of triggered){
    const node=$('relic-'+i)
    move(node,[{filter:'brightness(2.6)',scale:1.3},{filter:'brightness(1)',scale:1}],470)
+   popRelicHead(i,idx++)
  }
  triggered.clear()
- if(r.page==='battle'&&f.turn<=3)move($('relic--1'),[{filter:'brightness(1.25)'},{filter:'brightness(1)'}],240)
+ if(r?.page==='battle'&&f&&f.turn<=3&&f.eggplantPop!==f.turn){
+   f.eggplantPop=f.turn
+   move($('relic--1'),[{filter:'brightness(1.45)',scale:1.2},{filter:'brightness(1)',scale:1}],320)
+   popRelicHead(-1,idx++)
+ }
 }
 function rollRelic(exclude=[]){
  const available=relics.map((_,i)=>i).filter(i=>!has(i)&&!exclude.includes(i))
@@ -2388,13 +2950,26 @@ document.addEventListener('wheel',ev=>{
  v.scrollLeft+=(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)?ev.deltaY:ev.deltaX)*(ev.deltaMode===1?35:ev.deltaMode===2?v.clientWidth:1)
  hideTip()
 },{passive:false})
+function openChestRoom(){
+ r.page='chest';r.chestOpened=false
+ r.chestGold=25+Math.floor(rand()*26)
+ r.chestRelic=rollRelic()
+ r.unclaimedGold=0;r.unclaimedRelic=null;r.picks=[];r.drop=null;r.prize=''
+}
 function enter(i){window.scrollTo(0,0);let a=net.all[i],n=r.path.length
  if(r.page!=='map'||!a||a.i!==n)return
  if(n&&!net.cols[n-1].get(r.path[n-1]).to.includes(a))return
  r.path.push(a.y);sfx('map')
  if([0,2,6].includes(a.t)){fight(a.t===6?r.boss:a.t===2?choice(roster('elite')):nextNormal());return}
+ if(a.t===1){
+   const roll=rand()
+   if(roll<.1){fight(nextNormal());return}
+   if(roll<.25){openChestRoom();render();return}
+   r.page='event';r.ev=choice(events.map((_,i)=>i));render();return
+ }
+ if(a.t===5){openChestRoom();render();return}
  r.page=['','event','','rest','shop','chest'][a.t]
- if(a.t===1)r.ev=choice(events.map((_,i)=>i));if(a.t===4){r.goods=shuffle([...pool]).slice(0,4);r.removed=false;r.bottles=Array.from({length:3},rollPotion);r.stock=[];for(let j=0;j<3;j++)r.stock.push(rollRelic(r.stock))}if(a.t===5)r.prize=treasure()
+ if(a.t===4){r.goods=shuffle([...pool]).slice(0,4);r.removed=false;r.bottles=Array.from({length:3},rollPotion);r.stock=[];for(let j=0;j<3;j++)r.stock.push(rollRelic(r.stock))}
  render()
 }
 
@@ -2407,7 +2982,7 @@ function render(){
  if(r.page==='map')world()
  if(r.page==='battle'){arena();if(f.pending)promptChoice()}
  if(r.page==='prize')prize()
- if(r.page==='chest')page('보물 발견','<div class=panel><h3>'+r.prize+'</h3>'+main('챙겨서 출발','leave()')+'</div>')
+ if(r.page==='chest')chestRoom()
  if(r.page==='event')eventPage()
  if(r.page==='rest')page('잠깐의 휴식',`<div class=panel><div class=item>${art(0)}</div><p>가카이림은 오늘도 켜져 있습니다.</p><div class=actions>${main('휴식 · 체력 +21','recover()')}${btn('카드 1장 강화','chooseDeck(1)','',!r.deck.some(c=>!c.u&&info(c)[5]))}</div></div>`)
  if(r.page==='shop')shop()
@@ -2441,19 +3016,26 @@ function modifyDeck(i,upgrade){
  const c=r.deck[i]
  if(!c)return
  if(upgrade&&r.page==='rest'&&!c.u&&info(c)[5]){
+   const before={...c}
    c.u=true
-   leave();upgradeFlash()
+   leave();showcaseCard('upgrade',before,{...c})
  }else if(!upgrade&&r.page==='shop'&&r.g>=discount(60)&&!r.removed&&r.deck.length>1){
-   r.deck.splice(i,1)
+   const removed=r.deck.splice(i,1)[0]
    sfx('exhaust');r.g-=discount(60)
    r.removed=true
    closeBox()
    render()
+   showcaseCard('remove',removed)
  }
 }
-function chooseDeck(upgrade){
+function chooseDeck(upgrade,keepScroll=false){
+ if(!keepScroll)deckScroll=0
  const title=upgrade?'강화할 카드 선택':'제거할 카드 선택'
  box(title,'<div class=grid>'+r.deck.map((c,i)=>card(c,upgrade?'previewUpgrade('+i+')':'modifyDeck('+i+',0)',upgrade&&(c.u||!info(c)[5]),true)).join('')+'</div>')
+ if(keepScroll&&deckScroll){
+   const modal=document.querySelector('#overlay .modal')
+   if(modal){modal.scrollTop=deckScroll;requestAnimationFrame(()=>{if(modal.isConnected)modal.scrollTop=deckScroll})}
+ }
 }
 function shop(){
  const items=r.goods.map((id,i)=>{
@@ -2479,7 +3061,7 @@ function shop(){
 <script>
 // 0.8 저장본은 골드와 유물이 이미 지급된 상태다.
 function claimLoot(kind){
- if(r.page!=='prize')return
+ if(!['prize','chest'].includes(r.page))return
  const src=document.querySelector('[data-loot="'+kind+'"]')?.getBoundingClientRect()
  let target
  if(kind==='gold'&&r.unclaimedGold){
@@ -2513,10 +3095,58 @@ function takeReward(i){
  if(i!==-1)flyLoot(src,'header [aria-label="덱"]','deck',r.deck.at(-1))
 }
 function finishLoot(){
- if(r.page!=='prize')return
- if(r.unclaimedGold||r.unclaimedRelic!=null||r.drop!=null||r.picks.length)
+ if(!['prize','chest'].includes(r.page))return
+ if(r.unclaimedGold||r.unclaimedRelic!=null||r.drop!=null||r.picks?.length)
    return box('남은 보상','<p>받지 않은 보상을 포기하고 이동하시겠습니까?</p>'+btn('뒤로가기','closeBox()')+main('포기하고 이동','leave()'))
  leave()
+}
+function openTreasureChest(){
+ if(r.page!=='chest'||r.chestOpened)return
+ r.chestOpened=true
+ r.unclaimedRelic=r.chestRelic??null
+ r.unclaimedGold=(r.chestGold||0)+(r.unclaimedRelic==null?50:0)
+ sfx('victory',.85);sfx('relic',.8)
+ const btnEl=document.querySelector('.chestBtn')
+ if(btnEl&&speedFactor()){
+   btnEl.classList.add('opening')
+   const pt=point(btnEl)
+   if(pt){ring(pt,'amber',true);spray(pt,'amber',18,-36);spray(pt,'lilac',10,-20)}
+   setTimeout(()=>render(),Math.round(520*speedFactor()))
+   return
+ }
+ render()
+}
+function chestArt(opened){
+ return `<svg class="vaultChest" viewBox="0 0 220 180" aria-hidden="true">
+ <defs><radialGradient id="cg" cx="50%" cy="46%" r="54%"><stop stop-color="#ffe588" stop-opacity="${opened?.95:.35}"/><stop offset="1" stop-color="#ffb845" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cw" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7c4727"/><stop offset="1" stop-color="#3c1f12"/></linearGradient>
+ <linearGradient id="cm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe38c"/><stop offset=".5" stop-color="#c98b34"/><stop offset="1" stop-color="#7d4c17"/></linearGradient></defs>
+ <ellipse cx="110" cy="146" rx="84" ry="18" fill="#09040fb8"/>
+ <circle cx="110" cy="92" r="78" fill="url(#cg)"/>
+ <g class="chestBody">
+  <rect x="40" y="84" width="140" height="62" rx="10" fill="url(#cw)" stroke="url(#cm)" stroke-width="5"/>
+  <path d="M40 106H180M74 84V146M146 84V146" stroke="url(#cm)" stroke-width="6"/>
+  <rect x="96" y="76" width="28" height="28" rx="6" fill="url(#cm)" stroke="#331a0d" stroke-width="3"/>
+  <circle cx="110" cy="90" r="4.5" fill="#2a120a"/>
+ </g>
+ <g class="chestLid" style="transform-origin:110px 84px;transform:${opened?'translateY(-18px) rotate(-24deg)':'none'}">
+  <path d="M36 84Q38 40 110 38Q182 40 184 84Z" fill="url(#cw)" stroke="url(#cm)" stroke-width="5"/>
+  <path d="M74 42V84M146 42V84M42 64H178" stroke="url(#cm)" stroke-width="5.5"/>
+ </g>
+ ${opened?'<g fill="#ffe99c"><circle cx="88" cy="70" r="6"/><circle cx="112" cy="64" r="7"/><circle cx="132" cy="72" r="5"/><path d="M110 22L114 38L130 42L114 46L110 62L106 46L90 42L106 38Z"/></g>':''}
+ </svg>`
+}
+function chestRoom(){
+ const row=(kind,glyph,title,desc,click)=>'<button data-loot="'+kind+'" data-tip="'+title+'|'+desc+'" onclick="'+click+'">'+sig(glyph)+'<span>'+title+'</span><b>＋</b></button>'
+ const id=r.unclaimedRelic
+ const lootTiles=[
+  r.unclaimedGold?row('gold','coin',r.unclaimedGold+' G','상점에서 사용할 수 있는 골드입니다.',"claimLoot('gold')"):'',
+  id!=null?row('relic',relicGlyph(id),relics[id][0],relics[id][1],"claimLoot('relic')"):''
+ ].join('')
+ const body=!r.chestOpened
+  ? `<div class="treasureVault"><button class="chestBtn" onclick="openTreasureChest()" aria-label="보물상자 열기">${chestArt(false)}<span>보물상자를 눌러 열어 보세요</span></button></div>`
+  : `<div class="treasureVault opened">${chestArt(true)}<section class=lootGrid>${lootTiles||'<p>보물 상자의 보상을 모두 챙겼습니다.</p>'}</section>${main('지도 이동','finishLoot()')}</div>`
+ page('보물방',body)
 }
 function prize(){
  const row=(kind,glyph,title,desc,click)=>'<button data-loot="'+kind+'" data-tip="'+title+'|'+desc+'" onclick="'+click+'">'+sig(glyph)+'<span>'+title+'</span><b>＋</b></button>'
@@ -2668,7 +3298,7 @@ function advanceJobs(mode='turn',steps=1){
 }
 function jobLabel(job){
  const {id,value,remaining,wait}=job
- const msg={K:'에너지 +'+value+' · 드로우 1',D08:'에너지 +1',C05:'에너지 −'+value,C06:'불가침 +3',E01:'전체 피해 18',E02:'방어 5 × '+remaining,E03:'무작위 피해 '+value,E11:'방어 '+value,E12:'회복 '+value+' · 전체 약화 2',E13:'전체 피해 '+value,E15:'전체 피해 '+value+' · 방어 '+(job.u?20:15),F05:'방어 '+value,F07:'사랑 +'+value+' · 드로우 1',F09:'에너지 +1 · 힘 +1',F10:'에너지 +2 · 드로우 '+value}
+ const msg={K:'에너지 +'+value+' · 드로우 1',D08:'에너지 +1',C05:'에너지 −'+value,C06:'불가침 +3',E01:'전체 피해 '+value,E02:'방어 5 × '+remaining,E03:'무작위 피해 '+value,E11:'방어 '+value,E12:'회복 '+value+' · 전체 약화 2',E13:'전체 피해 '+value,E15:'전체 피해 '+value+' · 방어 '+(job.u?20:15),F05:'방어 '+value,F07:'사랑 +'+value+' · 드로우 1',F09:'에너지 +1 · 힘 +1',F10:'에너지 +2 · 드로우 '+value}
  return `<span class="job ${job.ride?'ride':''}">예약 · ${info(job)[0]} · ${wait}턴 후 ${msg[id]}</span>`
 }
 // 연출이 있는 경우에만 이번 행동에서 발동할 예약을 모은다.
@@ -2767,33 +3397,33 @@ function drink(i){
 // 대괄호가 표시된 숫자만 강화 색으로 강조한다. 비용 변화는 별도로 표시한다.
 const upgraded={
  T:'피해 [9]',S:'방어도 [8]',P:'방어도 [12], 적에게 약화 [2]',K:'예약 · 다음 턴 에너지 [2], 드로우 1 추가',
- A01:'방어도 7, 약화된 적이 있다면 추가 방어도 [8]',A03:'피해 5를 1회. 이번 턴 스킬을 썼다면 총 [3]회',
- A04:'방어도 4, 이번 턴 첫 카드라면 추가 방어도 [5]',A05:'이번 턴 먼저 사용한 스킬 수만큼 드로우, 최대 [3]장',
+ A01:'방어도 7, 약화된 적이 있다면 추가 방어도 [8]',A03:'피해 5. 이번 턴 스킬을 사용했다면 피해 5를 [2]회 더 줌',
+ A04:'방어도 4, 이번 턴 첫 카드라면 추가 방어도 [5]',A05:'이번 턴 사용한 스킬 수만큼 드로우, 최대 [3]장',
  A06:'현재 방어도 + (대상 약화 × [4])만큼 피해',A07:'모든 적에게 피해 5, 약화 상태인 적마다 방어도 [6]',A08:'방어도 [10], 버린 더미에서 스킬 1장을 선택해 회수',
  A10:'모든 적에게 현재 방어도만큼 피해. 방어도 유지',A11:'피해 4, 이번 턴 사용한 스킬마다 피해 [6] 추가',
- A12:'모든 적 약화 [2], 취약 [2]',A13:'적에게 약화가 실제 적용될 때마다 방어도 [5]',A14:'대상의 약화 수치만큼 피해 [9] 반복',
+ A12:'모든 적에게 약화 [2], 취약 [2]',A13:'적에게 약화가 부여될 때마다 방어도 [5]',A14:'대상의 약화 수치만큼 피해 [9] 반복',
  A15:'방어도 [18], 모든 적에게 약화 [3]',A16:'피해 [36], 대상이 약화 상태라면 에너지 2 반환',
  B01:'피해 6, 사랑 2, 뚱녀 소환 중 추가 피해 [10]',B02:'방어도 5, 사랑 2, 뚱녀 소환 중 뚱녀 체력 [7] 회복',
- B03:'사랑 [2], 드로우 1, 뚱녀 소환 중 추가 드로우 1',B04:'모든 적에게 피해 4, 사랑 2, 뚱녀 소환 중 추가 광역 피해 [8]',
+ B03:'사랑 [2], 드로우 1, 뚱녀 소환 중 추가 드로우 [2]',B04:'모든 적에게 피해 4, 사랑 2, 뚱녀 소환 중 추가 광역 피해 [8]',
  B05:'사랑 3, 뚱녀 소환 중 모든 적에게 약화 [3]과 취약 [3]',B07:'피해 10, 사랑 [6]. 뚱녀가 있거나 이번에 소환하면 에너지 2 반환',
- B11:'피해 10 + 사랑 × [1.5]. 소환 중에는 뚱녀 현재 체력 × [1.5]만큼 피해. 소수점 버림',
+ B11:'피해 10 + 현재 사랑 × [1.5]. 뚱녀 소환 중에는 뚱녀 현재 체력 × [1.5]만큼 피해 (소수점 버림)',
  B12:'다음 턴부터 매 턴 시작 시 뚱녀 공격 카드 피해 +[10] 누적 (이번 전투)',B13:'뚱녀 체력 [2] 감소, 피해 18',
  B14:'매 턴 종료 시 사랑 [3]',B15:'뚱녀 제거, 뚱녀 현재 체력 [7]마다 에너지 1 및 드로우 1, 소멸',
  B16:'피해 [14]를 3회, 사랑 [6]. 뚱녀 소환 중에는 4회',
- C02:'불가침 × [9] 피해. 불가침이 없으면 피해 4',C03:'방어도 6, 불가침 상태라면 드로우 [3]',
+ C02:'피해 4 + 불가침 × [9]',C03:'방어도 6, 불가침 상태라면 드로우 [3]',
  C05:'불가침 1, 예약 · 다음 턴 에너지 [1] 감소, 소멸',C06:'예약 · [2]턴 후 불가침 3, 소멸',C07:'불가침 전부 소비, 소비한 불가침마다 피해 [16]',
  C09:'플레이어 체력 [2] 감소, 불가침 3, 소멸',C10:'불가침 획득량 1마다 모든 적에게 피해 [6]',
- C11:'피해 6을 2회, 불가침마다 추가 타격 [2]회, 이후 불가침 1 소비',C12:'피해 7, 불가침 상태라면 적 방어도 무시 및 추가 피해 [5]',
+ C11:'피해 6을 2회, 현재 불가침마다 추가 타격 [2]회, 이후 불가침 1 소비',C12:'피해 7, 불가침 상태라면 적 방어도 무시 및 추가 피해 [5]',
  C14:'불가침 전부 소비, 소비량만큼 에너지와 드로우 획득, 소멸',C15:'카드 효과로 불가침 소비 시 힘 [3]',
  C16:'모든 적에게 피해 [15]. 불가침 상태라면 적 방어도를 무시하고 한 번 더 공격',
  D01:'피해 8. 사용 후 이번 전투의 모든 난 가징이다 피해 +[6]',D02:'피해 7, 드로우 1, 뽑은 카드가 스킬이면 방어도 [7]',
- D03:'모든 적에게 피해 [9]',D04:'드로우 2, 카드 [1]장 버림',D05:'피해 8, 이번 턴에 0코스트 카드를 사용했다면 취약 [4]',
+ D03:'모든 적에게 피해 [9]',D04:'드로우 2, 카드 [1]장 버림',D05:'피해 8, 이번 턴 0코스트 카드를 사용했다면 취약 [3]',
  D07:'손패 전체를 이번 전투 동안 강화, 드로우 1',D08:'손패 최대 [2]장 보존, 예약 · 다음 턴 에너지 1, 소멸',
- D11:'다른 손패 카드 1장 선택 소멸, 에너지 1, 드로우 [1]',D12:'이번 턴 마지막 공격 또는 스킬을 복제. 복사본의 이번 턴 비용 [0], 소멸',
- D13:'카드가 소멸할 때마다 모든 적에게 피해 [6]',D14:'한 턴에 실제 지불 비용이 0인 카드 [2]장마다 힘 1, 민첩 1',
+ D11:'다른 손패 카드 1장 선택 소멸, 에너지 1, 드로우 [1]',D12:'이번 턴 마지막으로 사용한 공격 또는 스킬 카드의 복사본을 손에 생성. 복사본의 이번 턴 비용 [0], 소멸',
+ D13:'카드가 소멸할 때마다 모든 적에게 피해 [6]',D14:'소모 에너지가 0인 카드를 [2]장 사용할 때마다 힘 1, 민첩 1',
  D15:'방어도 [6], 손패 카드 1장을 뽑을 카드 더미 맨 위에 놓음',D16:'피해 8, 이번 전투에서 소멸된 카드마다 피해 [3] 추가',
  D18:'드로우 [4], 이번에 뽑은 카드들의 이번 턴 비용 1 감소, 소멸',D19:'손패의 다른 카드를 모두 소멸. 소멸한 카드마다 모든 적에게 피해 [11], 소멸',
- E01:'예약 · [1]턴 후 모든 적에게 피해 18',E02:'예약 · 다음 턴부터 [4]턴 동안 매 턴 시작 시 방어도 5',E03:'예약 · 2턴 후 무작위 적에게 피해 [55]',
+ E01:'예약 · 2턴 후 모든 적에게 피해 [24]',E02:'예약 · 다음 턴부터 [4]턴 동안 매 턴 시작 시 방어도 5',E03:'예약 · 2턴 후 무작위 적에게 피해 [55]',
  E04:'무작위 적에게 피해 4를 [4]회',E05:'모든 예약 카드의 대기 시간 [2]턴 단축, 소멸',E06:'방어도 5, 예약된 카드마다 추가 방어도 [5]',
  E07:'놀이기구 운행 완료 시마다 드로우 [2]',E09:'모든 예약된 카드의 효과 취소, 취소한 예약 1건당 에너지 1 및 드로우 [1]',
  E11:'방어도 [8], 예약 · 다음 턴 방어도 [8]',E12:'예약 · [2]턴 후 체력 [9] 회복, 모든 적에게 약화 2, 소멸',
@@ -2840,7 +3470,7 @@ function createEnemy(id, index=0, hp=monsters[id].hp, parent=null) {
    form:'human',parent,born:f.turn}
 }
 function fight(e){
- triggered.clear();signals=[]
+ triggered.clear();signals=[];queuedAction=null;activeTurnLock=false;activeFrame=null
  f={e,turn:0,serial:0,hand:[],draw:shuffle(r.deck.map(c=>({...c}))),bin:[],out:[],guard:0,
     str:0,pw:0,pv:0,love:0,pet:0,max:0,inv:0,auto:0,pure:0,bank:0,engine:0,jobs:[],dex:0,artifact:0,blacklist:0,growth:0,gajBonus:0,shapeBonus:0,obsess:0,resident:0,addiction:0,dawn:[],night:0,park:0,express:false,zero:0,sauce:0,
     pow:[],log:[],wall:false}
@@ -2872,7 +3502,7 @@ function begin(){
  f.turn++
  let first=f.turn===1
  f.maxEnergy=3+Number(triggerRelic(25))
- Object.assign(f,{zero:0,phone:false,missedCall:false,attacked:false,server:false,last:null})
+ Object.assign(f,{phone:false,missedCall:false,attacked:false,server:false,last:null})
  Object.assign(f,{guard:(f.turn<=3?5:0)+(triggerRelic(4)?2:0),en:Math.max(0,f.maxEnergy+Number(first&&triggerRelic(9))),skills:0,played:0,free:false,loved:false,full:false,repeat:0,pending:null})
  f.hand.forEach(c=>c.keep=false)
  draw(5+(first&&triggerRelic(11)?2:0))
@@ -2887,7 +3517,12 @@ function begin(){
 }
 function log(t){f.log.unshift(f.turn+'턴　'+t);f.log.length=Math.min(f.log.length,100)}
 function endTurn(){
- if(busy||!f||r.page!=='battle'||f.pending||selection!==null)return
+ if(!f||r.page!=='battle'||f.pending||selection!==null)return
+ if(busy){
+   if(!activeTurnLock)queuedAction?.kind==='endTurn'?clearQueue():setQueuedAction({kind:'endTurn'})
+   return
+ }
+ queuedAction=null
  const frame=frameStart()
  frame.turnChange=true
  for(const c of f.hand){
@@ -3020,7 +3655,7 @@ function describe({a,damage,hits,spawnCount}){
  if(a.charge)bits.push('재충전')
  if(a.prep)bits.push('다음 '+a.prep)
  if(a.dizzy)bits.push('어지러움')
- if(a.wall)bits.push('광역 차단')
+ if(a.wall)bits.push('비공격 차단')
  return a.name+(bits.length?' · '+bits.join(' / '):'')
 }
 
@@ -3035,7 +3670,7 @@ const help={
  weak:'약화 상태에서는 공격 피해가 25% 감소합니다.',
  vul:'취약 상태에서는 받는 공격 피해가 50% 증가합니다.',
  inv:'한 번 맞을 때마다 공격 피해가 최대 1이 됩니다.',
- wall:'이번 턴 모든 적에게 가하는 전체 공격 카드 피해가 0이 됩니다. 단일 공격과 부가 효과는 유지됩니다.'
+ wall:'이번 턴 직접 공격 카드 외의 모든 피해(스킬·예약·포션·파워·유물)가 0이 됩니다.'
 }
 function statuses(e){
  const m=monsters[e.id],tags=[]
@@ -3072,12 +3707,12 @@ function playerStats(){
  add('힘',f.str,help.str);add('민첩',f.dex,'카드로 방어도를 얻을 때 추가되는 수치입니다.')
  add('인공물',f.artifact,'다음에 받는 디버프를 한 번 막습니다.');add('약화',f.pw,help.weak);add('취약',f.pv,help.vul)
  add('불가침',f.inv,help.inv+' 적 턴 종료 시 1 감소합니다.')
- if(f.love)add('사랑',f.love+'/10','사랑이 10 이상이면 뚱녀가 나타나 방어도를 넘어온 피해를 받아 줍니다.')
+ if(f.love)add('사랑',f.love+'/10','사랑이 10 이상이면 기본 체력 20(10 초과분 추가)의 뚱녀가 소환되어 방어도를 넘어온 피해를 대신 받습니다.')
  if(f.pet)add('소환',f.pet+'/'+f.max,'뚱녀의 현재 체력과 최대 체력. 사랑을 얻으면 둘 다 늘어납니다.')
  add('스킬',f.skills,'이번 턴에 사용한 스킬 카드 수. 턴마다 초기화됩니다.')
  add('공격 반복',f.repeat,'다음 공격 카드를 이 횟수만큼 더 실행합니다.')
  add('형상',f.shapeBonus,'뚱녀 공격 카드의 타격당 추가 피해.')
- if(f.dawn.length)add('무료',f.zero,'이번 턴 실제 지불 비용이 0인 카드 수.')
+ if(f.dawn.length)add('무료',f.zero,'이번 전투에서 소모 에너지가 0인 카드를 사용한 횟수.')
  const grouped=new Map()
  for(const c of f.pow){
    const key=c.id+(c.u?'+':'')
@@ -3172,12 +3807,12 @@ function physicalAmount(base,e={},str=f.str){
 function damageEnemy(e,base,physical=true,area=false,pierce=false){
  if(!e||e.hp<=0)return
  const m=monsters[e.id]
- if(physical&&area&&f.wall){fx(e,'장막 · 0','wall');return}
+ if(!physical&&f.wall){fx(e,'장막 · 0','wall');return}
  const hit=physical?physicalAmount(base,e):Math.floor(base),block=pierce?0:Math.min(hit,e.armor),loss=hit-block
  e.armor-=block
  e.hp=Math.max(0,e.hp-loss)
  fx(e,block&&!loss?'방어 '+block:'−'+loss+(block?' ◇'+block:''),'strike',
-  {hp:e.hp,max:e.max,power:hit,loss,block,area,dead:!e.hp,broken:block>0&&!e.armor})
+  {hp:e.hp,max:e.max,armor:e.armor,power:hit,loss,block,area,dead:!e.hp,broken:block>0&&!e.armor})
  if(e.hp===0)return removeEnemy(e)
  if(!physical||base<=0)return
  if(e.charged&&(loss>0||rules.shieldOnBlocked)){
@@ -3212,7 +3847,7 @@ function hurt(n,source){
  if(!f.pet)f.max=0
  r.hp=Math.max(0,r.hp-n)
  fx(null,blocked&&!n&&!pet?'방어 '+blocked:'−'+n+(blocked?' ◇'+blocked:'')+(pet?' ♥'+pet:''),'strike',
-  {source:source?.uid,block:blocked,power,pet,petMax,petLeft:f.pet,hp:r.hp,max:r.maxHp,loss:n,dead:!r.hp,broken:blocked>0&&!f.guard})
+  {source:source?.uid,block:blocked,guard:f.guard,power,pet,petMax,petLeft:f.pet,hp:r.hp,max:r.maxHp,loss:n,dead:!r.hp,broken:blocked>0&&!f.guard})
 }
 
 </script>
@@ -3295,7 +3930,7 @@ function hitSpec(c,target={weak:0},state=f){
  case 'B10':return [p?state.max:state.love]
  case 'B11':return [(p?0:10)+Math.floor((p?state.pet:state.love)*(1+.5*u))]
  case 'B16':return [10+4*u,p?4:3]
- case 'C02':return [state.inv?(6+3*u)*state.inv:4]
+ case 'C02':return [4+(6+3*u)*state.inv]
  case 'C07':return [(12+u*4)*state.inv]
  case 'C11':return [6,2+state.inv*(1+u)]
  case 'C12':return [7+(state.inv?5*u:0),1,!!state.inv]
@@ -3349,7 +3984,7 @@ function effect(c,target){
  case 'A16':{const wasWeak=target.weak>0;hit(...hitSpec(c,target));if(wasWeak)f.en+=2;break}
  case 'B01':hit(...hitSpec(c,target));heart(2);break
  case 'B02':guardCard(5);heart(2);if(p)f.pet=Math.min(f.max,f.pet+3+4*u);break
- case 'B03':heart(1+u);draw(p?2:1);break
+ case 'B03':heart(1+u);draw(p?2+u:1);break
  case 'B04':hit(...hitSpec(c,target));if(p)hit(4+4*u);heart(2);break
  case 'B05':heart(3);if(p)f.enemies.forEach(e=>{e.vul+=2+u;weaken(e,2+u)});break
  case 'B07':hit(...hitSpec(c,target));if(heart(4+2*u)||p)f.en+=2;break
@@ -3381,7 +4016,7 @@ function effect(c,target){
  case 'D02':{hit(...hitSpec(c,target));let got=draw(1);if(got&&skill(got))guardCard(3+4*u);break}
  case 'D03':hit(...hitSpec(c,target));break
  case 'D04':draw(2);ask('hand','discard',2-u);break
- case 'D05':hit(...hitSpec(c,target));if(f.free&&target.hp)target.vul+=2+2*u;break
+ case 'D05':hit(...hitSpec(c,target));if(f.free&&target.hp)target.vul+=2+u;break
  case 'D06':ask('hand','exile',1);break
  case 'D07':if(u)f.hand.filter(x=>info(x)[5]).forEach(x=>x.u=true);else ask('hand','upgrade',1);draw(1);break
  case 'D08':ask('hand','hold',1+u);schedule('D08',1,1);break
@@ -3416,7 +4051,7 @@ function effect(c,target){
    if(burned.length)hit(8+3*u,burned.length)
    break
  }
- case 'E01':schedule(c.id,2-u,18);break
+ case 'E01':schedule(c.id,2,18+6*u);break
  case 'E02':schedule(c.id,1,5,3+u);break
  case 'E03':schedule(c.id,2,40+15*u);break
  case 'E04':for(let i=0;i<3+u&&f.enemies.length;i++)damageEnemy(choice(f.enemies),4+bonus);break
@@ -3597,11 +4232,11 @@ const events=[
 ]
 function eventBenefit(o){
  const effects=[]
- if(o.hp)effects.push('체력 +'+o.hp+' · 초과 회복 1당 3 G')
+ if(o.hp)effects.push('체력 +'+o.hp)
  if(o.gold)effects.push(o.gold+' G')
  if(o.max)effects.push('최대·현재 체력 +'+o.max)
- if(o.upgrade)effects.push('무작위 카드 '+o.upgrade+'장 강화 · 부족한 장당 60 G')
- if(o.remove)effects.push(r.deck.length>1?'카드 1장 선택 제거':'추가 60 G')
+ if(o.upgrade)effects.push('무작위 카드 '+o.upgrade+'장 강화')
+ if(o.remove)effects.push('카드 1장 선택 제거')
  if(o.relic)effects.push('무작위 유물 1개')
  if(o.card)effects.push(cards[o.card][0]+(o.up?'+':'')+' 획득')
  return effects.join('<br>')
@@ -3610,42 +4245,55 @@ function decideEvent(i,deleteIndex){
  if(r.page!=='event')return
  const o=events[r.ev].choices[i]
  if(!o)return
+ let removedCard=null
  if(o.remove&&r.deck.length>1){
  if(deleteIndex==null)return box('제거할 카드', '<div class=grid>'+r.deck.map((c,j)=>card(c,'decideEvent('+i+','+j+')')).join('')+'</div>')
  if(!r.deck[deleteIndex])return
- r.deck.splice(deleteIndex,1);sfx('exhaust')
- }else if(o.remove)r.g+=60
+ removedCard=r.deck.splice(deleteIndex,1)[0];sfx('exhaust')
+ }
  r.g+=o.gold||0
  if(o.max){r.maxHp+=o.max;r.hp+=o.max}
- if(o.hp){r.g+=3*Math.max(0,r.hp+o.hp-r.maxHp);heal(o.hp);sfx('potion')}
- if(o.card)r.deck.push({...obj(o.card),u:!!o.up})
- const rewards=[]
+ if(o.hp){heal(o.hp);sfx('potion')}
+ const addedCard=o.card?{...obj(o.card),u:!!o.up}:null
+ if(addedCard)r.deck.push(addedCard)
+ const rewards=[],upgradedList=[]
  if(o.relic)rewards.push(treasure())
  if(o.upgrade){
  const chosen=shuffle(r.deck.filter(c=>!c.u&&info(c)[5])).slice(0,o.upgrade)
- for(const c of chosen){c.u=true;rewards.push(info(c)[0]+'+')}
- const cash=60*(o.upgrade-chosen.length)
- if(cash)rewards.push(cash+' G')
- r.g+=cash
+ for(const c of chosen){upgradedList.push({...c});c.u=true;rewards.push(info(c)[0]+'+')}
  }
  leave()
- if(rewards.length&&typeof window.innerWidth==='number')box('획득', '<h3>'+rewards.join('　·　')+'</h3>')
+ if(removedCard)showcaseCard('remove',removedCard)
+ else if(upgradedList.length)upgradedList.forEach((before,idx)=>{
+   const run=()=>showcaseCard('upgrade',before,{...before,u:true})
+   if(!idx||typeof setTimeout==='undefined')run()
+   else setTimeout(run,idx*420*speedFactor())
+ })
+ else if(addedCard)showcaseCard('add',addedCard)
+ if(rewards.length&&!upgradedList.length&&typeof window.innerWidth==='number')box('획득', '<h3>'+rewards.join('　·　')+'</h3>')
 }
 function eventPage(){
  const ev=events[r.ev]
  page(ev.title,`<div class="panel fork"><div class=item>${ev.icon?sig(ev.icon):art(ev.image)}</div><p>${ev.story}</p>
  <div class=actions>${ev.choices.map((o,i)=>btn('<b>'+o.name+'</b><small>'+eventBenefit(o)+'</small>','decideEvent('+i+')')).join('')}</div>
- ${ev.choices.filter(o=>o.card).map(o=>card({...obj(o.card),u:!!o.up})).join('')}</div>`)
+ ${ev.choices.filter(o=>o.card).map(o=>card({...obj(o.card),u:!!o.up},"detail('"+o.card+"',"+!!o.up+")")).join('')}</div>`)
 }
 
 </script>
 <script>
 let selection=null
+function handCardAt(i){
+ if(busy&&activeFrame?.hand){
+   const c=activeFrame.hand[i]
+   return c&&f.hand.includes(c)?c:null
+ }
+ return f.hand[i]
+}
 function pickCard(i,event){
- const c=f.hand[i]
- if(busy||selection!==null||!allowed(c))return
+ const c=handCardAt(i)
+ if(activeTurnLock||selection!==null||f?.pending||!c||!allowed(c))return
  const source=event.currentTarget,one=scope[c.id]==='one'
- hideTip();selection={i,source,one}
+ hideTip();selection={i,card:c,source,one}
  source.classList.add('picked')
  document.body.classList.add(one?'aiming':'carrying')
  const layer=document.createElement('div')
@@ -3678,29 +4326,42 @@ function follow(event){
 function cancelPick(){
  if(selection===null)return
  clearPreview()
- selection.source.classList.remove('picked')
+ selection.source?.classList?.remove('picked')
  document.body.classList.remove('aiming','carrying')
  $('pointer')?.remove()
  selection=null
- $('message').textContent=r.lesson?lessonHint():''
- $('turnButton').textContent='턴 종료  ›'
+ const msg=$('message'),tb=$('turnButton')
+ if(msg)msg.textContent=r?.lesson?lessonHint():''
+ if(tb)tb.textContent=queuedAction?.kind==='endTurn'?'턴 종료 예약 ✓':'턴 종료　›'
+}
+function dispatchCard(c,uid){
+ if(busy&&!activeTurnLock){setQueuedAction({kind:'use',card:c,uid});return}
+ const idx=f.hand.indexOf(c)
+ if(idx>=0)use(idx,uid)
 }
 document.addEventListener('pointermove',follow)
 document.addEventListener('contextmenu',cardContext)
 document.addEventListener('keydown',ev=>battleKey(ev))
 // 첫 클릭은 손패 버튼에서, 확정 클릭은 캡처 단계에서 한 번만 처리한다.
 document.addEventListener('click',ev=>{
- if(busy){ev.preventDefault();ev.stopImmediatePropagation();return}
+ if(activeTurnLock){ev.preventDefault();ev.stopImmediatePropagation();return}
  if(selection===null)return
  ev.preventDefault()
  ev.stopImmediatePropagation()
  if(ev.target.closest('#turnButton,header'))return cancelPick()
  const id=Number(ev.target.closest('[data-uid]')?.dataset.uid)
- const {one,i}=selection
+ const {one,card:picked}=selection
  if(one&&!alive(id))return
  cancelPick()
- use(i,one?id:undefined)
+ dispatchCard(picked,one?id:undefined)
 },true)
+// 비활성 카드 좌클릭 시에도 지장이 없는 상황에서는 확대 보기를 연다.
+document.addEventListener('pointerup',ev=>{
+ if(ev.button!==0||activeTurnLock||selection!==null||f?.pending||$('inspect')?.open)return
+ const el=document.elementsFromPoint?.(ev.clientX,ev.clientY)?.find(n=>n.matches?.('.card:disabled'))
+ if(!el||el.closest('#inspect'))return
+ detail(el.dataset.card,el.dataset.up==='1')
+})
 
 </script>
 <script>
@@ -3769,10 +4430,31 @@ function actor({id,form}){
 </script>
 <script>
 /** 전투 상태는 먼저 한 번만 확정한다. 이전 화면에서 재생할 동작은 값으로 복사한다. */
-let signals=[],busy=false
+let signals=[],busy=false,activeTurnLock=false,activeFrame=null,queuedAction=null
 function fx(e,text,kind,extra={}){
  signals.push({id:e?.uid||0,text,kind,...extra})
  log((e?monsters[e.id].name+' #'+e.uid:'가징이')+' · '+text)
+}
+function clearQueue(){
+ queuedAction=null
+ document.querySelectorAll('.hand .card.queued').forEach(el=>el.classList.remove('queued'))
+ const tb=$('turnButton')
+ if(tb&&!selection){tb.classList.remove('queuedTurn');tb.textContent='턴 종료　›'}
+}
+function setQueuedAction(act){
+ queuedAction=act
+ document.querySelectorAll('.hand .card.queued').forEach(el=>el.classList.remove('queued'))
+ const tb=$('turnButton'),msg=$('message')
+ if(act?.kind==='endTurn'){
+   if(tb){tb.classList.add('queuedTurn');tb.textContent='턴 종료 예약 ✓'}
+   if(msg)msg.textContent='턴 종료 예약됨 · 다시 누르면 취소'
+ }else if(act?.kind==='use'){
+   if(tb){tb.classList.remove('queuedTurn');tb.textContent='턴 종료　›'}
+   const idx=activeFrame?.hand?.indexOf(act.card)??-1
+   const el=idx>=0?document.querySelectorAll('.hand .card')[idx]:null
+   el?.classList.add('queued')
+   if(msg)msg.textContent='예약됨 · '+info(act.card)[0]
+ }
 }
 function frameStart(card=null,i=-1){
  signals=[]
@@ -3814,16 +4496,40 @@ function frameEnd(frame,continuation){
  }
  const done=()=>{
    if(continuation){arena();entrance(frame,list);continuation();return}
+   const heldCard=selection?.card
    busy=false
+   activeTurnLock=false
+   activeFrame=null
    $('app').inert=false
    render()
    highlightRelics()
    if(r.page==='battle'){
      document.querySelector('.hand').scrollLeft=frame.card?frame.scroll:0
      entrance(frame,list)
+     if(queuedAction&&!f.pending){
+       const act=queuedAction
+       queuedAction=null
+       if(act.kind==='endTurn'){cancelPick();endTurn();return}
+       if(act.kind==='use'){
+         const idx=f.hand.indexOf(act.card)
+         if(idx>=0&&allowed(act.card)&&(scope[act.card.id]!=='one'||alive(act.uid))){
+           cancelPick();use(idx,act.uid);return
+         }
+       }
+     }
+     if(heldCard&&selection){
+       const idx=f.hand.indexOf(heldCard)
+       const src=idx>=0?document.querySelectorAll('.hand .card')[idx]:null
+       if(idx>=0&&src&&allowed(heldCard)){
+         selection.i=idx;selection.source=src
+         src.classList.add('picked')
+         const tb=$('turnButton');if(tb)tb.textContent='×'
+       }else cancelPick()
+     }
    }else{
+     queuedAction=null
+     cancelPick()
      sfx(r.page==='lost'?'defeat':'victory')
-
    }
  }
  const scale=speedFactor()
@@ -3835,8 +4541,10 @@ function frameEnd(frame,continuation){
  }
  // 새로고침하면 이전 행동을 중복 적용하지 않고 확정된 상태에서 재개한다.
  if(!continuation){r.b=f;save()}
- hideTip();busy=true
- $('app').inert=true
+ hideTip();busy=true;activeFrame=frame
+ activeTurnLock=!!frame.turnChange||r.page!=='battle'
+ if(activeTurnLock){queuedAction=null;cancelPick()}
+ $('app').inert=activeTurnLock
  const turns=frame.turnChange&&typeof document.body.animate==='function'
  const finish=()=>{
    if(!turns||r.page!=='battle')return done()
@@ -3847,10 +4555,10 @@ function frameEnd(frame,continuation){
        move(findEl('#player .bar'),[{filter:'brightness(1.8)',scale:'.95'},{filter:'brightness(1)',scale:'1'}],360)
        ring(point(actorNode(0)),'cyan')
      }
-   },480*scale)
+   },580*scale)
  }
  const play=()=>{try{timeline(frame,list,scale,finish)}catch(err){console.error(err);done()}}
- if(turns){turnBanner('적 턴');setTimeout(play,450*scale)}else play()
+ if(turns){turnBanner('적 턴');setTimeout(play,560*scale)}else play()
 }
 
 </script>
@@ -3999,6 +4707,7 @@ $('commandForm').onsubmit=ev=>{
  book.all=true;saveBook()
  $('reply').textContent=failed?'전체 해금 · 저장 실패':'도감 전체 해금 완료　Esc로 닫기'
  if(!r&&document.querySelector('.catalog'))catalog(bookTab,bookGroup)
+ else if(!r)home()
 }
 let bookTab=0,bookGroup=0
 const categories=['카드','적','캐릭터','포션','유물']
@@ -4040,7 +4749,7 @@ const terms={
  예약:'표시된 턴이 지나면 효과가 발동합니다. 패스트패스로 대기 시간을 줄일 수 있습니다.',
  보존:'턴이 끝나도 이 카드를 버리지 않고 다음 턴까지 손에 남깁니다.',
  피해:'적의 체력을 줄입니다. 보통 방어도가 먼저 피해를 막습니다. 공격 카드는 타격마다 힘과 약화, 대상의 취약이 적용됩니다.',
- 사랑:'10 이상 모으면 뚱녀가 소환됩니다. 소환 중 얻은 사랑은 뚱녀의 현재 체력과 최대 체력을 함께 늘립니다.',
+ 사랑:'10 이상 모으면 기본 체력 20(10 초과분 추가)의 뚱녀가 소환됩니다. 소환 중 얻은 사랑은 뚱녀의 현재 체력과 최대 체력을 함께 늘립니다.',
  불가침:'적의 공격을 한 타당 최대 1 피해로 줄인 뒤 방어도를 적용합니다. 적 턴이 끝날 때 1씩 줄어듭니다.',
  방어도:'피해를 먼저 흡수하고 그만큼 줄어듭니다. 다음 내 턴 시작에 초기화됩니다.',
  취약:'받는 공격 피해가 50% 늘어납니다. 수치는 남은 지속 시간을 나타냅니다.',
@@ -4081,7 +4790,7 @@ function estimate(c,target){
  if(state.love>=10){state.max=state.pet=state.love+(has(22)?20:10);state.love=0}
  }
  for(let pass=0;pass<=f.repeat;pass++){
- if(scope[c.id]==='all'&&f.wall||c.id==='B13'&&!state.pet)break
+ if(c.id==='B13'&&!state.pet)break
  const [base,n=1,pierce]=hitSpec(c,enemy,state)
  if(c.id==='C07'&&state.inv){state.str+=state.resident;state.inv=0}
  for(let j=0;j<n;j++)strike(base,pierce)
@@ -4093,7 +4802,7 @@ function estimate(c,target){
  if(c.id==='A10'&&!c.u)state.guard=0
  if(c.id==='C11'&&state.inv){state.inv--;if(!pass)state.str+=state.resident}
  if(c.id==='D01')state.gajBonus=(state.gajBonus||0)+gajGrowth(c)
- if(c.id==='D05'&&state.free)enemy.vul+=c.u?4:2
+ if(c.id==='D05'&&state.free)enemy.vul+=c.u?3:2
  if(c.id==='D19')state.hand=[]
  }
  return {hit,hits,total,loss,uniform}
@@ -4155,11 +4864,12 @@ function potionKeys(){
 }
 function battleKey(ev){
  if(consoleKey(ev))return
- if(busy||$('inspect')?.open||ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat||/INPUT|TEXTAREA|SELECT/.test(ev.target?.tagName))return
+ if(activeTurnLock||$('inspect')?.open||ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat||/INPUT|TEXTAREA|SELECT/.test(ev.target?.tagName))return
  const key=ev.code==='KeyP'?'p':ev.code==='KeyE'?'e':ev.key.toLowerCase(),i=/^[0-9]$/.test(key)?(+key||10)-1:-1
  if(key==='escape'){
  ev.preventDefault()
  if(selection)cancelPick()
+ else if(queuedAction)clearQueue()
  else if(!f?.pending)closeBox()
  return
  }
@@ -4179,15 +4889,16 @@ function battleKey(ev){
  if(selection){
  if(i<0&&key!=='enter')return
  ev.preventDefault()
- const {one,i:index}=selection,enemy=stageOrder(intentions())[i]?.e
+ const {one,card:picked}=selection,enemy=stageOrder(intentions())[i]?.e
  if(one?!enemy:i!==0&&key!=='enter')return
- cancelPick();use(index,one?enemy.uid:undefined);return
+ cancelPick();dispatchCard(picked,one?enemy.uid:undefined);return
  }
- if(key==='p'){ev.preventDefault();potionKeys();return}
+ if(key==='p'&&!busy){ev.preventDefault();potionKeys();return}
  if(key==='e'){ev.preventDefault();endTurn();return}
- if(i<0||!f.hand[i])return
+ const c=handCardAt(i)
+ if(i<0||!c)return
  ev.preventDefault()
- if(!allowed(f.hand[i]))return
+ if(!allowed(c))return
  const source=document.querySelectorAll('.hand .card')[i]
  if(source)pickCard(i,{currentTarget:source,clientX:window.innerWidth/2,clientY:window.innerHeight*.48})
 }
@@ -4231,12 +4942,14 @@ function intentText(row){
 function turnBanner(text){
  sfx(text==='적 턴'?'turn':'buff',.82)
  layer('turnBanner',{x:vw()/2,y:vh()*.44},[
- {opacity:0,scale:.85},{opacity:1,scale:1,offset:.23},{opacity:1,offset:.71},{opacity:0,scale:1.09}],500,text)
+ {opacity:0,scale:.85},{opacity:1,scale:1,offset:.22},{opacity:1,offset:.72},{opacity:0,scale:1.09}],640,text)
 }
+let deckScroll=0
 function previewUpgrade(i){
  const c=r.deck[i]
  if(r.page!=='rest'||!c||c.u||!info(c)[5])return
- box('강화 미리보기','<div class=compare>'+card(c)+'<span>→</span>'+card({...c,u:true})+'</div><div class=actions>'+btn('뒤로가기','chooseDeck(1)')+main('강화','modifyDeck('+i+',1)')+'</div>')
+ deckScroll=document.querySelector('#overlay .modal')?.scrollTop||0
+ box('강화 미리보기','<div class=compare>'+card(c,"detail('"+c.id+"',false)")+'<span>→</span>'+card({...c,u:true},"detail('"+c.id+"',true)")+'</div><div class=actions>'+btn('뒤로가기','chooseDeck(1,true)')+main('강화','modifyDeck('+i+',1)')+'</div>')
 }
 function exitGame(){
  window.close()
@@ -4296,6 +5009,25 @@ function relicDetail(i){
 <script>
 applyPreferences()
 home()
+if(typeof window!=='undefined'&&window.matchMedia){
+ const coarse=()=>window.matchMedia('(pointer: coarse)').matches
+ const tryLandscape=()=>{
+   if(!coarse())return
+   try{screen.orientation?.lock?.('landscape')?.catch?.(()=>{})}catch{}
+ }
+ document.addEventListener('pointerdown',tryLandscape,{once:true})
+ if(coarse()&&!$('rotatePrompt')){
+   const gate=document.createElement('div')
+   gate.id='rotatePrompt'
+   gate.innerHTML=`<div><h2>가로 화면 권장</h2><p>모바일에서는 기기를 가로로 돌려 플레이하면 쾌적하게 즐길 수 있습니다.</p><div class=actions><button class=main id=lockLandBtn>가로 전체화면 전환</button><button id=skipLandBtn>세로로 계속</button></div></div>`
+   document.body.append(gate)
+   $('lockLandBtn').onclick=async()=>{
+     try{await document.documentElement.requestFullscreen?.()}catch{}
+     try{await screen.orientation?.lock?.('landscape')}catch{}
+   }
+   $('skipLandBtn').onclick=()=>gate.classList.add('dismissed')
+ }
+}
 
 </script>
 <script type="text/plain" id="font-licenses">Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
